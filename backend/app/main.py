@@ -9,6 +9,8 @@ from .database import get_db
 
 from .routes import auth
 
+from .routes import auth, questions
+
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -38,3 +40,6 @@ def health(db: Session = Depends(get_db)):
     }
 
 app.include_router(auth.router)
+
+app.include_router(auth.router)
+app.include_router(questions.router)

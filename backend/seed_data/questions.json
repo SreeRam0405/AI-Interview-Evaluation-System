@@ -1,0 +1,1184 @@
+{
+  "categories": [
+    {
+      "name": "Python",
+      "slug": "python",
+      "description": "Core Python concepts asked in technical interviews.",
+      "questions": [
+        {
+          "text": "What is the difference between a list and a tuple in Python?",
+          "difficulty": "easy",
+          "reference_answer": "Both lists and tuples are ordered sequences that can hold items of different types and support indexing and slicing. The main difference is mutability: a list is mutable, so you can add, remove or change elements after creation, while a tuple is immutable and cannot be changed once created. Lists use square brackets and tuples use parentheses. Because tuples are fixed, they are slightly faster and use less memory, and a tuple of hashable items can be used as a dictionary key. Use a list for a collection that changes and a tuple for fixed data such as coordinates.",
+          "concepts": [
+            {
+              "name": "Mutability",
+              "description": "A list is mutable so its elements can be added, removed or changed after creation, while a tuple is immutable and cannot be modified.",
+              "keywords": ["mutable", "immutable", "can be modified", "cannot be modified", "can be changed", "cannot be changed", "change after creation"],
+              "weight": 3
+            },
+            {
+              "name": "Syntax",
+              "description": "Lists are written with square brackets and tuples are written with parentheses.",
+              "keywords": ["square brackets", "parentheses", "round brackets", "written with brackets"],
+              "weight": 1
+            },
+            {
+              "name": "Performance and memory",
+              "description": "Tuples are generally faster and use less memory than lists because they have a fixed size.",
+              "keywords": ["tuples are faster", "faster than lists", "less memory", "uses less memory", "memory efficient", "fixed size", "better performance"],
+              "weight": 1
+            },
+            {
+              "name": "Dictionary keys",
+              "description": "A tuple of hashable items can be used as a dictionary key or set element, but a list cannot because it is mutable.",
+              "keywords": ["dictionary key", "used as a key", "can be a key", "hashable", "set element"],
+              "weight": 2
+            },
+            {
+              "name": "Use cases",
+              "description": "Use lists for collections that change and tuples for fixed data such as coordinates or records.",
+              "keywords": ["use a list when", "use a tuple for", "fixed data", "coordinates", "records", "collection that changes", "data that does not change"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is a decorator in Python and why is it used?",
+          "difficulty": "medium",
+          "reference_answer": "A decorator is a function that takes another function as input, adds extra behaviour to it, and returns a new function, without changing the original function's code. Decorators work because functions in Python are first-class objects that can be passed as arguments and returned from other functions, and the inner wrapper function remembers the original through a closure. A decorator is applied with the @ syntax above a function definition, which is shorthand for reassigning the function to decorator(function). Common uses are logging, timing, authentication and caching. Using functools.wraps keeps the original function's name and docstring.",
+          "concepts": [
+            {
+              "name": "Function wrapping",
+              "description": "A decorator is a function that takes another function, wraps it with extra behaviour and returns a new function without modifying the original code.",
+              "keywords": ["wrapper function", "takes a function", "returns a function", "extra behaviour", "extra functionality", "wraps another function", "modifies the behaviour of a function"],
+              "weight": 3
+            },
+            {
+              "name": "First-class functions and closures",
+              "description": "Decorators work because functions are first-class objects that can be passed as arguments and returned, and the inner wrapper remembers the original function through a closure.",
+              "keywords": ["first-class", "closure", "inner function"],
+              "weight": 2
+            },
+            {
+              "name": "@ syntax",
+              "description": "The @decorator syntax above a function definition is shorthand for reassigning the function to decorator(function).",
+              "keywords": ["@ symbol", "@decorator", "@ syntax", "decorator syntax", "shorthand", "syntactic sugar"],
+              "weight": 2
+            },
+            {
+              "name": "Use cases",
+              "description": "Common uses of decorators include logging, timing, authentication, access control and caching.",
+              "keywords": ["logging", "timing", "authentication", "caching"],
+              "weight": 2
+            },
+            {
+              "name": "functools.wraps",
+              "description": "functools.wraps preserves the original function's name and docstring in the wrapper function.",
+              "keywords": ["functools", "wraps", "docstring"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What are the key features of Python?",
+          "difficulty": "easy",
+          "reference_answer": "Python is a high-level, interpreted, general-purpose programming language known for its simple and readable syntax. It is dynamically typed, so you do not declare variable types and types are checked at runtime. It supports multiple programming paradigms including procedural, object-oriented and functional programming. Python has a large standard library and a huge ecosystem of third-party packages such as NumPy, Django and Flask. It is open source, cross-platform, and manages memory automatically through garbage collection.",
+          "concepts": [
+            {
+              "name": "Interpreted and high-level",
+              "description": "Python is a high-level interpreted language with simple, readable syntax, and code is executed by an interpreter rather than compiled ahead of time to machine code.",
+              "keywords": ["interpreted", "high-level", "readable", "simple syntax"],
+              "weight": 3
+            },
+            {
+              "name": "Dynamic typing",
+              "description": "Python is dynamically typed, so variable types are decided at runtime and do not need to be declared.",
+              "keywords": ["dynamically typed", "dynamic typing", "runtime", "no declaration"],
+              "weight": 2
+            },
+            {
+              "name": "Multi-paradigm",
+              "description": "Python supports procedural, object-oriented and functional programming styles.",
+              "keywords": ["object-oriented", "procedural", "functional", "paradigm"],
+              "weight": 2
+            },
+            {
+              "name": "Libraries and ecosystem",
+              "description": "Python has a large standard library and many third-party packages for web, data science, automation and machine learning.",
+              "keywords": ["standard library", "libraries", "ecosystem", "numpy", "django"],
+              "weight": 1
+            },
+            {
+              "name": "Portable and open source",
+              "description": "Python is open source, runs on many platforms and handles memory automatically with garbage collection.",
+              "keywords": ["cross-platform", "platform independent", "open source", "garbage collection"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between the == operator and the is operator in Python?",
+          "difficulty": "easy",
+          "reference_answer": "The == operator compares values and checks whether two objects are equal, which is controlled by the __eq__ method. The is operator compares identity and checks whether two variables refer to the same object in memory, which you can see with id(). For example, two separate lists with the same elements are equal with == but are not the same object, so is returns False. Small integers and some strings are cached or interned by Python, so is may sometimes return True for them, but you should not rely on it. The is operator is the correct way to compare with None, as in if x is None.",
+          "concepts": [
+            {
+              "name": "Equality operator",
+              "description": "The == operator compares the values of two objects and uses the __eq__ method.",
+              "keywords": ["== operator", "compares values", "value equality", "equal values", "__eq__", "checks equality", "checks if values are equal"],
+              "weight": 3
+            },
+            {
+              "name": "Identity operator",
+              "description": "The is operator checks whether two variables point to the same object in memory, which can be verified with id().",
+              "keywords": ["is operator", "identity", "same object", "same memory", "memory location", "id()", "id function"],
+              "weight": 3
+            },
+            {
+              "name": "Example with lists",
+              "description": "Two separate lists with identical contents are equal with == but is returns False because they are different objects.",
+              "keywords": ["two lists", "separate lists", "different objects", "a == b", "a is b", "same elements", "[1, 2, 3]"],
+              "weight": 2
+            },
+            {
+              "name": "Interning and caching",
+              "description": "Small integers and some strings are cached, so is can appear to work for them, but this behaviour should not be relied on.",
+              "keywords": ["small integer", "interning", "interned", "integer caching", "string interning", "cached objects"],
+              "weight": 1
+            },
+            {
+              "name": "Comparing with None",
+              "description": "The recommended way to check for None is with is, because None is a singleton.",
+              "keywords": ["is none", "singleton", "compare with none", "comparing with none", "is not none"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What are *args and **kwargs in Python?",
+          "difficulty": "easy",
+          "reference_answer": "*args lets a function accept any number of positional arguments, which are collected into a tuple. **kwargs lets a function accept any number of keyword arguments, which are collected into a dictionary. They are useful when the number of arguments is not known in advance, and they are widely used in decorators and wrapper functions to pass arguments through to another function. The usual parameter order is normal arguments, then *args, then keyword-only arguments, then **kwargs. The same * and ** symbols can also be used when calling a function to unpack a list or a dictionary into arguments.",
+          "concepts": [
+            {
+              "name": "*args",
+              "description": "*args collects any number of extra positional arguments into a tuple.",
+              "keywords": ["*args", "positional arguments", "non-keyword arguments", "collected into a tuple", "variable number of arguments", "any number of arguments"],
+              "weight": 3
+            },
+            {
+              "name": "**kwargs",
+              "description": "**kwargs collects any number of extra keyword arguments into a dictionary.",
+              "keywords": ["**kwargs", "keyword arguments", "dictionary", "dict"],
+              "weight": 3
+            },
+            {
+              "name": "Use cases",
+              "description": "They make functions flexible and are commonly used in decorators and wrappers to forward arguments to another function.",
+              "keywords": ["flexible function", "used in decorators", "wrapper functions", "pass arguments through", "forward arguments", "unknown number of arguments", "number of arguments is not known"],
+              "weight": 2
+            },
+            {
+              "name": "Argument order",
+              "description": "In a function definition, normal arguments come first, then *args, then keyword-only arguments, and **kwargs comes last.",
+              "keywords": ["order of parameters", "parameter order", "argument order", "normal arguments first", "kwargs last", "kwargs comes last"],
+              "weight": 1
+            },
+            {
+              "name": "Unpacking",
+              "description": "The * and ** operators can also unpack a list or dictionary into separate arguments when calling a function.",
+              "keywords": ["unpack", "unpacking", "pass list", "pass dictionary"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "How does a dictionary work in Python, and what is the time complexity of its operations?",
+          "difficulty": "medium",
+          "reference_answer": "A dictionary is a mutable collection of key-value pairs implemented as a hash table. Python computes the hash of a key to decide where the value is stored, so lookup, insertion and deletion take O(1) time on average. Keys must be unique and hashable, which means immutable types such as strings, numbers and tuples of immutable items, while values can be any object. From Python 3.7 onwards dictionaries preserve insertion order. Hash collisions are resolved by open addressing, and in the worst case operations can degrade to O(n). Common methods include get, keys, values, items, update and pop.",
+          "concepts": [
+            {
+              "name": "Key-value hash table",
+              "description": "A dictionary stores key-value pairs and is implemented internally as a hash table that maps the hash of a key to its value.",
+              "keywords": ["key-value", "hash table", "hashing", "mapping"],
+              "weight": 3
+            },
+            {
+              "name": "Average O(1) operations",
+              "description": "Lookup, insertion and deletion take constant time O(1) on average because the hash directly locates the entry.",
+              "keywords": ["o(1)", "constant time", "fast lookup", "average case", "on average"],
+              "weight": 2
+            },
+            {
+              "name": "Hashable unique keys",
+              "description": "Keys must be unique and hashable, which means immutable objects such as strings, numbers and tuples, while values can be of any type.",
+              "keywords": ["hashable", "immutable keys", "unique keys", "keys must be unique", "immutable types", "tuples as keys"],
+              "weight": 2
+            },
+            {
+              "name": "Insertion order",
+              "description": "From Python 3.7 dictionaries remember the order in which keys were inserted.",
+              "keywords": ["insertion order", "preserve order", "maintains order", "python 3.7", "ordered dictionary", "order of insertion"],
+              "weight": 1
+            },
+            {
+              "name": "Collision handling",
+              "description": "Hash collisions are handled by open addressing, and the worst case time complexity can become O(n).",
+              "keywords": ["collision", "open addressing", "worst case", "o(n)"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between shallow copy and deep copy in Python?",
+          "difficulty": "medium",
+          "reference_answer": "Plain assignment such as b = a does not copy anything, both names refer to the same object. A shallow copy creates a new outer object but fills it with references to the same nested objects, so changing a nested mutable object through the copy also changes the original. It can be created with copy.copy(), the list copy method or slicing. A deep copy made with copy.deepcopy() recursively copies all nested objects, so the copy is completely independent of the original. Deep copy is slower and uses more memory, while a shallow copy is enough for flat collections of immutable items.",
+          "concepts": [
+            {
+              "name": "Shallow copy",
+              "description": "A shallow copy creates a new outer object but the inner objects are still shared references with the original.",
+              "keywords": ["shallow", "copy.copy", "references", "shared"],
+              "weight": 3
+            },
+            {
+              "name": "Deep copy",
+              "description": "A deep copy made with copy.deepcopy recursively copies nested objects so the new object is fully independent.",
+              "keywords": ["deep copy", "deepcopy", "recursive", "independent"],
+              "weight": 3
+            },
+            {
+              "name": "Assignment is not copying",
+              "description": "Assigning one variable to another only creates another reference to the same object and does not copy it.",
+              "keywords": ["assignment", "same object", "reference", "b = a"],
+              "weight": 2
+            },
+            {
+              "name": "Nested list example",
+              "description": "Modifying an inner list of a shallow copied nested list also modifies the original, but not for a deep copy.",
+              "keywords": ["nested list", "inner list", "list of lists", "nested object", "changes the original", "affects the original", "change in the original"],
+              "weight": 1
+            },
+            {
+              "name": "Cost trade-off",
+              "description": "Deep copy is slower and uses more memory than shallow copy.",
+              "keywords": ["deep copy is slower", "more memory", "uses more memory", "extra overhead", "expensive", "performance cost"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is a list comprehension, and how is it different from a generator expression?",
+          "difficulty": "medium",
+          "reference_answer": "A list comprehension is a concise way to create a list from an iterable in a single line, with an optional condition, for example [x * x for x in range(10) if x % 2 == 0]. It is usually more readable and faster than an equivalent for loop that calls append. A list comprehension builds the whole list in memory immediately. A generator expression uses parentheses instead of square brackets and produces values lazily one at a time, so it uses very little memory and suits large data, but it can only be iterated once. Python also has dictionary and set comprehensions with similar syntax.",
+          "concepts": [
+            {
+              "name": "Concise list creation",
+              "description": "A list comprehension builds a new list from an iterable in one line using the form [expression for item in iterable].",
+              "keywords": ["concise", "one line", "single line", "compact way", "create a list from", "[x for x in", "build a list", "short syntax"],
+              "weight": 3
+            },
+            {
+              "name": "Conditions and nesting",
+              "description": "A comprehension can include an if condition to filter items and can be nested for multiple loops.",
+              "keywords": ["if condition", "conditional", "filter items", "filtering", "nested loops", "nested comprehension", "with a condition"],
+              "weight": 1
+            },
+            {
+              "name": "Readable and faster than loops",
+              "description": "Comprehensions are usually more readable and faster than building a list with a for loop and append.",
+              "keywords": ["faster than a for loop", "faster than loops", "more readable", "readable", "append in a loop", "for loop with append"],
+              "weight": 1
+            },
+            {
+              "name": "Generator expression",
+              "description": "A generator expression is written with parentheses and produces items lazily one at a time instead of building a list.",
+              "keywords": ["generator expression", "round brackets", "parentheses", "lazily", "lazy evaluation", "produces values one at a time", "yields items one at a time"],
+              "weight": 3
+            },
+            {
+              "name": "Memory and one-time use",
+              "description": "A list comprehension stores all items in memory while a generator expression saves memory for large data but can be consumed only once.",
+              "keywords": ["saves memory", "memory efficient", "uses less memory", "consumed once", "only once", "iterated once", "large data", "entire list in memory"],
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "What are iterators and generators in Python, and what does the yield keyword do?",
+          "difficulty": "medium",
+          "reference_answer": "An iterable is any object you can loop over, such as a list or a string, and it has an __iter__ method. An iterator is an object that returns the next value with __next__ and raises StopIteration when no values remain, and you get one from an iterable using iter(). A generator is a simple way to create an iterator using a function that contains yield instead of return. Calling that function returns a generator object, and at each yield the function pauses and keeps its local state until the next value is requested. Generators evaluate lazily, so they are memory efficient for large or infinite sequences, such as reading a big file line by line.",
+          "concepts": [
+            {
+              "name": "Iterator protocol",
+              "description": "An iterator implements __iter__ and __next__, returns values one by one and raises StopIteration when finished.",
+              "keywords": ["__iter__", "__next__", "iter()", "next()", "stopiteration", "iterator protocol", "returns the next value"],
+              "weight": 3
+            },
+            {
+              "name": "Generator and yield",
+              "description": "A generator function uses yield to return a value and pause, keeping its state so it can resume from the same point on the next call.",
+              "keywords": ["generator function", "yield keyword", "yield", "pauses", "resumes", "retains state", "remembers its state", "generator object"],
+              "weight": 3
+            },
+            {
+              "name": "Lazy evaluation",
+              "description": "Generators produce values only on demand, which makes them memory efficient.",
+              "keywords": ["lazy evaluation", "lazily", "memory efficient", "on demand", "one value at a time", "one at a time"],
+              "weight": 2
+            },
+            {
+              "name": "Iterable versus iterator",
+              "description": "An iterable is an object that can be looped over and an iterator is the object that actually produces the values.",
+              "keywords": ["iterable", "can be looped over", "loop over", "has __iter__", "list or string is iterable"],
+              "weight": 1
+            },
+            {
+              "name": "Use cases",
+              "description": "Generators suit large files, streams of data and infinite sequences.",
+              "keywords": ["large file", "infinite sequence", "streaming", "big data"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Explain variable scope and the LEGB rule in Python.",
+          "difficulty": "medium",
+          "reference_answer": "Scope decides where in a program a variable can be accessed. Python looks up names using the LEGB rule: Local scope inside the current function, Enclosing scope of any outer functions, Global scope at module level, and Built-in scope that holds names like len and print. The search stops at the first match. To assign to a module-level variable from inside a function you must declare it with the global keyword, and to modify a variable of an enclosing function you use nonlocal. Without these keywords, an assignment creates a new local variable that shadows the outer one.",
+          "concepts": [
+            {
+              "name": "LEGB order",
+              "description": "Python resolves names in the order Local, Enclosing, Global, Built-in and stops at the first match.",
+              "keywords": ["legb", "local scope", "enclosing scope", "global scope", "built-in scope", "builtin scope", "local, enclosing, global"],
+              "weight": 3
+            },
+            {
+              "name": "Local and global variables",
+              "description": "A local variable exists only inside the function where it is defined, while a global variable is defined at module level and is visible throughout the module.",
+              "keywords": ["local variable", "global variable", "module level", "inside function"],
+              "weight": 2
+            },
+            {
+              "name": "global keyword",
+              "description": "The global keyword lets a function modify a module-level variable instead of creating a new local one.",
+              "keywords": ["global keyword", "global statement", "declare global", "modify global variable", "module-level variable"],
+              "weight": 2
+            },
+            {
+              "name": "nonlocal keyword",
+              "description": "The nonlocal keyword lets a nested function modify a variable from its enclosing function.",
+              "keywords": ["nonlocal", "nested function", "enclosing function"],
+              "weight": 2
+            },
+            {
+              "name": "Shadowing",
+              "description": "Assigning to a name inside a function without global or nonlocal creates a new local variable that shadows the outer one and can cause UnboundLocalError.",
+              "keywords": ["shadow", "unboundlocalerror", "new local variable"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Why is using a mutable default argument, such as an empty list, in a function dangerous?",
+          "difficulty": "medium",
+          "reference_answer": "Default argument values are evaluated only once, when the function is defined, and not every time the function is called. If the default is a mutable object such as a list or dictionary, the same object is shared across all calls, so changes made in one call persist into the next. For example, def add(item, lst=[]) keeps appending to the same list and returns a growing list. The standard fix is to use None as the default and create a new list inside the function with if lst is None: lst = []. Immutable defaults such as numbers, strings and None are safe.",
+          "concepts": [
+            {
+              "name": "Evaluated once at definition",
+              "description": "Default values are created once when the function is defined, not on every call.",
+              "keywords": ["evaluated once", "definition time", "function definition", "only once"],
+              "weight": 3
+            },
+            {
+              "name": "Shared state bug",
+              "description": "A mutable default is shared between calls, so modifications persist and the function returns unexpected results.",
+              "keywords": ["shared", "persists", "same list", "retains", "unexpected"],
+              "weight": 3
+            },
+            {
+              "name": "Fix using None",
+              "description": "Use None as the default and create a new list or dictionary inside the function body when the argument is None.",
+              "keywords": ["default to none", "none as the default", "use none", "is none", "create a new list inside", "new list inside the function", "if lst is none"],
+              "weight": 3
+            },
+            {
+              "name": "Immutable defaults are safe",
+              "description": "Immutable default values such as numbers, strings, tuples and None cannot be changed, so they are safe to use.",
+              "keywords": ["immutable default", "immutable defaults are safe", "safe to use", "numbers, strings", "strings and numbers", "tuples and none"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "How does exception handling work in Python? Explain try, except, else and finally.",
+          "difficulty": "easy",
+          "reference_answer": "Exceptions are errors that occur at runtime and would stop the program if they are not handled. Code that may fail is placed in a try block, and an except block catches a specific exception type such as ValueError or ZeroDivisionError. The else block runs only if no exception occurred, and the finally block always runs whether or not an exception occurred, so it is used for cleanup such as closing files or connections. You can raise an exception yourself with the raise keyword and create custom exceptions by subclassing Exception. It is good practice to catch specific exceptions instead of using a bare except.",
+          "concepts": [
+            {
+              "name": "try and except",
+              "description": "Risky code goes in a try block and the except block catches and handles the exception so the program does not crash.",
+              "keywords": ["try block", "except block", "try-except", "try except", "catch the exception", "handle the exception", "catches exceptions"],
+              "weight": 3
+            },
+            {
+              "name": "else and finally",
+              "description": "The else block runs when no exception occurs and the finally block always runs, which is used for cleanup like closing files.",
+              "keywords": ["else block", "finally block", "finally", "cleanup", "always executes", "always runs", "runs if no exception"],
+              "weight": 3
+            },
+            {
+              "name": "raise",
+              "description": "The raise keyword is used to throw an exception manually.",
+              "keywords": ["raise keyword", "raise an exception", "raise statement", "throw an exception", "manually raise"],
+              "weight": 1
+            },
+            {
+              "name": "Custom exceptions",
+              "description": "A custom exception is created by defining a class that inherits from Exception.",
+              "keywords": ["custom exception", "subclass", "inherit exception"],
+              "weight": 1
+            },
+            {
+              "name": "Best practices",
+              "description": "Catch specific exception types such as ValueError instead of using a bare except that hides errors.",
+              "keywords": ["specific exception", "bare except", "valueerror", "zerodivisionerror"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "Explain the four pillars of object-oriented programming in Python.",
+          "difficulty": "medium",
+          "reference_answer": "A class is a blueprint and an object is an instance of that class, created and initialised through the __init__ method. Encapsulation bundles data and methods together in a class and restricts direct access to internal data; in Python this is done by convention with a single underscore and with name mangling using a double underscore. Inheritance lets a child class reuse and extend a parent class, for example class Dog(Animal), and super() is used to call the parent. Polymorphism means the same method name can behave differently in different classes through method overriding and duck typing. Abstraction hides implementation details and exposes only what is essential, using the abc module with abstract base classes and the abstractmethod decorator.",
+          "concepts": [
+            {
+              "name": "Encapsulation",
+              "description": "Encapsulation bundles data and methods in a class and restricts direct access to internal data using underscore conventions and name mangling.",
+              "keywords": ["encapsulation", "private variables", "private members", "single underscore", "double underscore", "name mangling", "data hiding", "bundling data and methods"],
+              "weight": 2
+            },
+            {
+              "name": "Inheritance",
+              "description": "Inheritance allows a child class to reuse and extend the attributes and methods of a parent class, with super() used to call the parent.",
+              "keywords": ["inheritance", "child class", "parent class", "derived class", "base class", "super()", "reuse code", "extends the parent"],
+              "weight": 2
+            },
+            {
+              "name": "Polymorphism",
+              "description": "Polymorphism lets the same method name behave differently in different classes through overriding and duck typing.",
+              "keywords": ["polymorphism", "overriding", "duck typing", "many forms"],
+              "weight": 2
+            },
+            {
+              "name": "Abstraction",
+              "description": "Abstraction hides implementation details and shows only essential features, using abstract base classes from the abc module.",
+              "keywords": ["abstraction", "abstract class", "abstract base class", "abc module", "abstractmethod", "hide implementation", "hides implementation details", "essential features"],
+              "weight": 2
+            },
+            {
+              "name": "Class and object",
+              "description": "A class is a blueprint and an object is an instance of it, initialised with the __init__ method using self.",
+              "keywords": ["blueprint", "instance of a class", "instance of the class", "__init__", "constructor", "self parameter", "class and object"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between an instance method, a class method and a static method?",
+          "difficulty": "medium",
+          "reference_answer": "An instance method is the default kind of method and takes self as its first parameter, so it can read and change the data of a particular object. A class method is marked with the @classmethod decorator, takes cls as its first parameter, and works with class-level data, and it is often used as an alternative constructor such as from_string. A static method is marked with @staticmethod and takes neither self nor cls, so it cannot access instance or class state; it is simply a utility function grouped inside the class for organisation. Class and static methods can be called directly on the class without creating an object, but instance methods need an instance.",
+          "concepts": [
+            {
+              "name": "Instance method",
+              "description": "An instance method takes self and can access and modify the attributes of a particular object.",
+              "keywords": ["instance method", "takes self", "self parameter", "first parameter self", "object attributes", "instance variables", "instance data"],
+              "weight": 2
+            },
+            {
+              "name": "Class method",
+              "description": "A class method uses the @classmethod decorator and takes cls, so it works with class-level data and is often used as an alternative constructor.",
+              "keywords": ["@classmethod", "classmethod", "cls parameter", "takes cls", "alternative constructor", "class variables", "class-level data"],
+              "weight": 3
+            },
+            {
+              "name": "Static method",
+              "description": "A static method uses the @staticmethod decorator and takes neither self nor cls, acting as a utility function inside the class.",
+              "keywords": ["@staticmethod", "staticmethod", "no self", "neither self nor cls", "utility function", "does not take self"],
+              "weight": 3
+            },
+            {
+              "name": "State access and calling",
+              "description": "Instance methods need an object to be called, while class and static methods can be called on the class itself, and only the first two can access class state.",
+              "keywords": ["access class state", "access instance state", "cannot access instance", "called on the class", "call on the class", "without creating an object", "without an object"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the Global Interpreter Lock (GIL) in Python, and how does it affect multithreading?",
+          "difficulty": "hard",
+          "reference_answer": "The Global Interpreter Lock is a mutex in CPython that allows only one thread to execute Python bytecode at a time, even on a multi-core machine. It exists mainly to protect memory management, especially reference counting, from race conditions. As a result, multithreading does not speed up CPU-bound tasks because threads cannot run Python code truly in parallel. Threads still work well for I/O-bound tasks such as network calls or file access because the lock is released while a thread waits. For CPU-bound parallelism you use the multiprocessing module, where each process has its own interpreter and its own GIL, or native extensions such as NumPy. Recent Python versions also offer optional free-threaded builds without the GIL.",
+          "concepts": [
+            {
+              "name": "GIL definition",
+              "description": "The GIL is a mutex in CPython that lets only one thread execute Python bytecode at a time.",
+              "keywords": ["gil", "global interpreter lock", "mutex", "one thread"],
+              "weight": 3
+            },
+            {
+              "name": "Reason for GIL",
+              "description": "The GIL protects reference counting and memory management from race conditions and keeps the interpreter thread safe.",
+              "keywords": ["reference counting", "memory management", "thread safety", "race condition"],
+              "weight": 2
+            },
+            {
+              "name": "CPU-bound limitation",
+              "description": "Because of the GIL, threads cannot run Python code in parallel on multiple cores, so CPU-bound programs get no speed-up from threading.",
+              "keywords": ["cpu-bound", "no parallelism", "multi-core", "cpu bound"],
+              "weight": 2
+            },
+            {
+              "name": "I/O-bound threading",
+              "description": "Threading still helps I/O-bound tasks because the GIL is released while a thread waits for input or output.",
+              "keywords": ["i/o-bound", "io bound", "threading", "released", "waiting"],
+              "weight": 1
+            },
+            {
+              "name": "Multiprocessing workaround",
+              "description": "The multiprocessing module uses separate processes, each with its own interpreter and GIL, to achieve true parallelism.",
+              "keywords": ["multiprocessing", "separate processes", "own interpreter", "own gil", "true parallelism", "parallel execution"],
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "How does memory management and garbage collection work in Python?",
+          "difficulty": "hard",
+          "reference_answer": "Python manages memory automatically using a private heap that holds all objects and data structures, and this heap is controlled by the Python memory manager. The main mechanism is reference counting, where each object keeps a count of references to it and is freed as soon as the count drops to zero. Reference counting alone cannot free circular references, so Python also has a cyclic garbage collector in the gc module that finds and cleans unreachable cycles. The collector is generational, grouping objects into generations 0, 1 and 2 so that young objects are checked more often. You can inspect counts with sys.getrefcount and trigger collection manually with gc.collect().",
+          "concepts": [
+            {
+              "name": "Private heap",
+              "description": "All Python objects live in a private heap that is managed automatically by the Python memory manager.",
+              "keywords": ["private heap", "python memory manager", "memory manager", "automatic memory management", "heap space"],
+              "weight": 2
+            },
+            {
+              "name": "Reference counting",
+              "description": "Each object tracks how many references point to it and is deallocated when the count becomes zero.",
+              "keywords": ["reference count", "reference counting", "refcount", "zero"],
+              "weight": 3
+            },
+            {
+              "name": "Cyclic garbage collector",
+              "description": "The gc module detects and frees groups of objects that reference each other but are no longer reachable, which reference counting cannot handle.",
+              "keywords": ["garbage collector", "garbage collection", "circular reference", "reference cycle", "cyclic", "gc module", "unreachable objects"],
+              "weight": 3
+            },
+            {
+              "name": "Generations",
+              "description": "The garbage collector divides objects into generations 0, 1 and 2 and collects younger generations more frequently.",
+              "keywords": ["generation", "generational", "young objects"],
+              "weight": 1
+            },
+            {
+              "name": "Inspection tools",
+              "description": "sys.getrefcount shows the reference count of an object, gc.collect forces a collection and del removes a reference.",
+              "keywords": ["gc.collect", "sys.getrefcount", "getrefcount", "del statement"],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DBMS/SQL",
+      "slug": "dbms-sql",
+      "description": "Database concepts and SQL questions for interviews.",
+      "questions": [
+        {
+          "text": "What is the difference between a primary key and a foreign key?",
+          "difficulty": "easy",
+          "reference_answer": "A primary key uniquely identifies each row in a table. It cannot contain NULL values, and a table can have only one primary key, which may consist of several columns. A foreign key is a column in one table that refers to the primary key of another table, creating a relationship between the two tables and enforcing referential integrity. Foreign key values can repeat, and unless restricted they can be NULL, and a table can have more than one foreign key. For example, the customer_id column in an orders table is a foreign key referencing the id column of the customers table.",
+          "concepts": [
+            {
+              "name": "Primary key uniqueness",
+              "description": "A primary key uniquely identifies each row in a table, so its values must be unique and cannot be NULL.",
+              "keywords": ["uniquely identifies", "unique value", "unique values", "not null", "cannot be null", "cannot contain null", "no null"],
+              "weight": 3
+            },
+            {
+              "name": "Foreign key reference",
+              "description": "A foreign key is a column in one table that refers to the primary key of another table and links the two tables.",
+              "keywords": ["references", "refers to", "links two tables", "link between tables", "relationship between tables", "reference to another table"],
+              "weight": 3
+            },
+            {
+              "name": "Referential integrity",
+              "description": "Foreign keys enforce referential integrity so that a value cannot refer to a row that does not exist in the parent table.",
+              "keywords": ["referential integrity", "data integrity", "integrity constraint", "parent table", "cannot refer to", "valid reference"],
+              "weight": 2
+            },
+            {
+              "name": "Count and duplicates",
+              "description": "A table has only one primary key but can have several foreign keys, and foreign key values can repeat or be NULL.",
+              "keywords": ["only one primary key", "one primary key", "multiple foreign keys", "more than one foreign key", "duplicate values", "can be null", "can be duplicated"],
+              "weight": 1
+            },
+            {
+              "name": "Example",
+              "description": "For example, the customer_id column of an orders table is a foreign key referencing the primary key id of the customers table.",
+              "keywords": ["orders table", "customers table", "customer_id", "orders and customers"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between DELETE, TRUNCATE and DROP in SQL?",
+          "difficulty": "medium",
+          "reference_answer": "DELETE is a DML command that removes selected rows using an optional WHERE clause, and the table structure remains. In a transaction it can be rolled back. TRUNCATE is a DDL command that removes all rows from a table at once, has no WHERE clause, is faster than DELETE, resets the auto-increment counter, and keeps the table structure. In MySQL, TRUNCATE causes an implicit commit and cannot be rolled back. DROP removes the entire table, including its structure, data, indexes and constraints.",
+          "concepts": [
+            {
+              "name": "DELETE removes selected rows",
+              "description": "DELETE is a DML command that removes selected rows using a WHERE clause, and the table structure remains.",
+              "keywords": ["delete removes", "delete with where", "where clause", "dml", "specific rows", "selected rows", "conditional"],
+              "weight": 3
+            },
+            {
+              "name": "TRUNCATE removes all rows",
+              "description": "TRUNCATE is a DDL command that removes all rows at once without a WHERE clause, is faster than DELETE, and keeps the table structure.",
+              "keywords": ["truncate removes", "removes all rows", "all rows", "faster than delete", "ddl", "no where clause", "without where"],
+              "weight": 3
+            },
+            {
+              "name": "DROP removes the table",
+              "description": "DROP removes the entire table including its structure, data, indexes and constraints.",
+              "keywords": ["drop removes", "drop deletes", "entire table", "table structure", "removes the structure", "structure and data"],
+              "weight": 3
+            },
+            {
+              "name": "Rollback behaviour",
+              "description": "DELETE can be rolled back within a transaction, whereas in MySQL TRUNCATE and DROP cause an implicit commit and cannot be rolled back.",
+              "keywords": ["rollback", "rolled back", "cannot be rolled back", "implicit commit", "within a transaction"],
+              "weight": 2
+            },
+            {
+              "name": "Auto-increment reset",
+              "description": "TRUNCATE resets the auto-increment counter of the table, while DELETE does not.",
+              "keywords": ["auto-increment", "auto increment", "auto_increment", "resets the counter", "identity counter", "reset the identity"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between a DBMS and an RDBMS?",
+          "difficulty": "easy",
+          "reference_answer": "A DBMS is software used to create, store, manage and retrieve data in a database, and the data may be stored as files or in hierarchical or navigational form without relationships between data items. An RDBMS is a type of DBMS that stores data in tables made of rows and columns and defines relationships between tables using keys. An RDBMS supports SQL, constraints, normalization, ACID transactions and multi-user access, which gives better integrity and security. Examples of an RDBMS are MySQL, Oracle, PostgreSQL and SQL Server.",
+          "concepts": [
+            {
+              "name": "DBMS definition",
+              "description": "A DBMS is software that lets users create, store, manage and retrieve data in a database.",
+              "keywords": ["software", "manage data", "manages data", "stores data", "create and manage", "retrieve data", "store and retrieve"],
+              "weight": 2
+            },
+            {
+              "name": "Tables and relationships",
+              "description": "An RDBMS stores data in tables with rows and columns and relates the tables to each other, unlike a basic DBMS that may store data as files.",
+              "keywords": ["tables", "rows and columns", "relational", "relationship between tables", "related tables", "relations between tables"],
+              "weight": 3
+            },
+            {
+              "name": "Keys and integrity",
+              "description": "An RDBMS uses primary keys, foreign keys and constraints to enforce data integrity.",
+              "keywords": ["primary key", "foreign key", "integrity constraints", "data integrity", "enforces constraints"],
+              "weight": 2
+            },
+            {
+              "name": "ACID and multi-user support",
+              "description": "An RDBMS supports ACID transactions and allows many users to access data at the same time.",
+              "keywords": ["acid", "multi-user", "multiple users", "transactions", "concurrent access"],
+              "weight": 1
+            },
+            {
+              "name": "Examples",
+              "description": "Examples of an RDBMS include MySQL, Oracle, PostgreSQL and SQL Server.",
+              "keywords": ["mysql", "oracle", "postgresql", "sql server"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What are the different types of SQL commands?",
+          "difficulty": "easy",
+          "reference_answer": "SQL commands are grouped into five categories. DDL, the Data Definition Language, defines or changes structure with CREATE, ALTER, DROP and TRUNCATE. DML, the Data Manipulation Language, changes data using INSERT, UPDATE and DELETE. DQL, the Data Query Language, retrieves data using SELECT. DCL, the Data Control Language, manages permissions with GRANT and REVOKE. TCL, the Transaction Control Language, manages transactions with COMMIT, ROLLBACK and SAVEPOINT.",
+          "concepts": [
+            {
+              "name": "DDL",
+              "description": "DDL commands such as CREATE, ALTER, DROP and TRUNCATE define or change the structure of database objects.",
+              "keywords": ["ddl", "data definition language", "create table", "alter table", "drop table", "define structure", "defines the structure"],
+              "weight": 2
+            },
+            {
+              "name": "DML",
+              "description": "DML commands such as INSERT, UPDATE and DELETE add, modify or remove data in tables.",
+              "keywords": ["dml", "data manipulation language", "insert, update", "insert update delete", "insert into", "modify data", "manipulates data"],
+              "weight": 2
+            },
+            {
+              "name": "DQL",
+              "description": "DQL uses the SELECT command to retrieve data from tables.",
+              "keywords": ["dql", "data query language", "select command", "select statement", "retrieve data", "fetch data"],
+              "weight": 1
+            },
+            {
+              "name": "DCL",
+              "description": "DCL commands such as GRANT and REVOKE give or remove user permissions.",
+              "keywords": ["dcl", "data control language", "grant and revoke", "grant, revoke", "grant revoke", "user permissions", "access privileges"],
+              "weight": 2
+            },
+            {
+              "name": "TCL",
+              "description": "TCL commands such as COMMIT, ROLLBACK and SAVEPOINT control transactions.",
+              "keywords": ["tcl", "transaction control language", "commit and rollback", "commit, rollback", "savepoint", "controls transactions"],
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "What are the different types of keys in a DBMS?",
+          "difficulty": "easy",
+          "reference_answer": "A super key is any set of one or more attributes that can uniquely identify a row. A candidate key is a minimal super key, meaning it has no unnecessary attribute. The primary key is the candidate key chosen to identify rows, and it must be unique and not NULL. The remaining candidate keys are called alternate keys. A foreign key refers to the primary key of another table. A composite key is made of two or more columns together, and a unique key enforces unique values but allows NULL.",
+          "concepts": [
+            {
+              "name": "Super key",
+              "description": "A super key is any set of attributes that uniquely identifies a row in a table.",
+              "keywords": ["super key", "set of attributes", "uniquely"],
+              "weight": 2
+            },
+            {
+              "name": "Candidate key",
+              "description": "A candidate key is a minimal super key that has no redundant attribute.",
+              "keywords": ["candidate key", "minimal", "no redundant"],
+              "weight": 3
+            },
+            {
+              "name": "Primary and alternate key",
+              "description": "The primary key is the candidate key chosen to identify rows and cannot be NULL, and the other candidate keys are alternate keys.",
+              "keywords": ["primary key", "alternate key", "chosen candidate key", "selected candidate key", "not null"],
+              "weight": 2
+            },
+            {
+              "name": "Foreign and composite key",
+              "description": "A foreign key links to the primary key of another table, and a composite key combines two or more columns to identify a row.",
+              "keywords": ["foreign key", "composite key", "two or more columns", "combination"],
+              "weight": 2
+            },
+            {
+              "name": "Unique key",
+              "description": "A unique key ensures all values in a column are different but, unlike a primary key, it allows NULL values.",
+              "keywords": ["unique key", "unique constraint", "allows null", "null allowed", "accepts null", "unique values"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is normalization? Explain 1NF, 2NF, 3NF and BCNF.",
+          "difficulty": "medium",
+          "reference_answer": "Normalization is the process of organising data into smaller related tables to reduce redundancy and avoid insertion, update and deletion anomalies. First normal form requires atomic values in every column and no repeating groups. Second normal form requires 1NF and no partial dependency, meaning every non-key attribute depends on the whole primary key. Third normal form requires 2NF and no transitive dependency, meaning non-key attributes depend only on the key and not on other non-key attributes. BCNF is a stricter version of 3NF in which every determinant must be a candidate key. Denormalization is sometimes done deliberately to improve read performance.",
+          "concepts": [
+            {
+              "name": "Purpose of normalization",
+              "description": "Normalization reduces data redundancy and prevents insertion, update and deletion anomalies by splitting data into related tables.",
+              "keywords": ["redundancy", "anomalies", "anomaly", "reduce duplication"],
+              "weight": 3
+            },
+            {
+              "name": "First normal form",
+              "description": "1NF requires atomic values in each column and no repeating groups.",
+              "keywords": ["1nf", "first normal form", "atomic", "repeating groups"],
+              "weight": 2
+            },
+            {
+              "name": "Second normal form",
+              "description": "2NF requires 1NF and no partial dependency of non-key attributes on part of a composite primary key.",
+              "keywords": ["2nf", "second normal form", "partial dependency", "whole primary key"],
+              "weight": 2
+            },
+            {
+              "name": "Third normal form and BCNF",
+              "description": "3NF removes transitive dependencies, and BCNF is stricter by requiring every determinant to be a candidate key.",
+              "keywords": ["3nf", "transitive dependency", "bcnf", "determinant"],
+              "weight": 2
+            },
+            {
+              "name": "Denormalization",
+              "description": "Denormalization deliberately adds redundancy to improve read performance.",
+              "keywords": ["denormalization", "denormalisation", "read performance", "faster reads", "improve read speed", "add redundancy"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What are the ACID properties of a database transaction?",
+          "difficulty": "medium",
+          "reference_answer": "ACID properties guarantee that database transactions are reliable. Atomicity means a transaction is all or nothing, so if any step fails the whole transaction is rolled back. Consistency means a transaction takes the database from one valid state to another and obeys all constraints. Isolation means concurrent transactions do not interfere with each other and the result is as if they ran one after another. Durability means that once a transaction is committed its changes are permanent, even after a crash, which is achieved using logs. A bank transfer, where the debit and the credit must both succeed or both fail, is the classic example.",
+          "concepts": [
+            {
+              "name": "Atomicity",
+              "description": "A transaction is all or nothing, and if any part fails the entire transaction is rolled back.",
+              "keywords": ["atomicity", "all or nothing", "rollback", "atomic"],
+              "weight": 2
+            },
+            {
+              "name": "Consistency",
+              "description": "A transaction moves the database from one valid state to another and keeps all constraints satisfied.",
+              "keywords": ["consistency", "valid state", "one valid state to another", "maintains constraints", "database consistent", "integrity constraints"],
+              "weight": 2
+            },
+            {
+              "name": "Isolation",
+              "description": "Concurrent transactions are executed so that they do not interfere with each other.",
+              "keywords": ["isolation", "concurrent transactions", "do not interfere", "not interfere", "interfere with each other"],
+              "weight": 2
+            },
+            {
+              "name": "Durability",
+              "description": "Once committed, the changes are permanent and survive system crashes, using transaction logs.",
+              "keywords": ["durability", "permanent", "permanently saved", "committed changes", "survive a crash", "after a crash", "transaction log", "write-ahead log"],
+              "weight": 2
+            },
+            {
+              "name": "Transaction example",
+              "description": "A bank transfer where money is debited from one account and credited to another illustrates the ACID properties.",
+              "keywords": ["bank", "transfer", "transaction", "debit", "credit"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What are the different types of joins in SQL?",
+          "difficulty": "medium",
+          "reference_answer": "A join combines rows from two or more tables based on a related column. An INNER JOIN returns only the rows that have matching values in both tables. A LEFT JOIN returns all rows from the left table and the matching rows from the right table, with NULL where there is no match, and a RIGHT JOIN does the opposite. A FULL OUTER JOIN returns all rows from both tables; MySQL does not support it directly, so it is simulated by combining a LEFT JOIN and a RIGHT JOIN with UNION. A CROSS JOIN returns the Cartesian product of both tables, and a SELF JOIN joins a table with itself, for example to find an employee and their manager.",
+          "concepts": [
+            {
+              "name": "Inner join",
+              "description": "INNER JOIN returns only the rows that have matching values in both tables.",
+              "keywords": ["inner join", "matching rows", "matching values", "common rows", "rows in both tables"],
+              "weight": 3
+            },
+            {
+              "name": "Left and right join",
+              "description": "LEFT JOIN returns all rows from the left table and matches from the right with NULL for no match, and RIGHT JOIN does the reverse.",
+              "keywords": ["left join", "right join", "left outer join", "right outer join", "null for no match", "null where no match", "all rows from the left"],
+              "weight": 3
+            },
+            {
+              "name": "Full outer join",
+              "description": "FULL OUTER JOIN returns all rows from both tables, and in MySQL it is emulated using UNION of left and right joins.",
+              "keywords": ["full outer join", "full join", "union of left and right", "emulated using union", "all rows from both"],
+              "weight": 1
+            },
+            {
+              "name": "Cross join",
+              "description": "CROSS JOIN returns the Cartesian product, pairing every row of one table with every row of the other.",
+              "keywords": ["cross join", "cartesian product", "every combination"],
+              "weight": 1
+            },
+            {
+              "name": "Self join",
+              "description": "A self join joins a table to itself using aliases, for example to match employees with their managers.",
+              "keywords": ["self join", "joins a table with itself", "join with itself", "table alias", "employee and manager"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between the WHERE and HAVING clauses, and what does GROUP BY do?",
+          "difficulty": "easy",
+          "reference_answer": "WHERE filters individual rows before any grouping happens and cannot use aggregate functions. HAVING filters groups after GROUP BY has been applied and can use aggregate functions such as COUNT, SUM and AVG. GROUP BY groups rows that have the same values in the given columns so that aggregate functions are calculated for each group. The logical order of execution is FROM, WHERE, GROUP BY, HAVING, SELECT and then ORDER BY. For example, SELECT dept, COUNT(*) FROM emp WHERE salary > 30000 GROUP BY dept HAVING COUNT(*) > 5.",
+          "concepts": [
+            {
+              "name": "WHERE filters rows",
+              "description": "WHERE filters individual rows before grouping and cannot contain aggregate functions.",
+              "keywords": ["where clause", "filters rows", "filter rows", "before grouping", "before group by", "row-level filter", "individual rows"],
+              "weight": 3
+            },
+            {
+              "name": "HAVING filters groups",
+              "description": "HAVING filters groups after GROUP BY and can use aggregate functions.",
+              "keywords": ["having clause", "after group by", "filters groups", "filter groups", "after grouping", "group-level filter"],
+              "weight": 3
+            },
+            {
+              "name": "Aggregate functions",
+              "description": "Aggregate functions such as COUNT, SUM, AVG, MIN and MAX can be used in HAVING but not in WHERE.",
+              "keywords": ["aggregate function", "aggregate functions", "count(", "sum(", "avg(", "count, sum", "aggregates"],
+              "weight": 2
+            },
+            {
+              "name": "GROUP BY",
+              "description": "GROUP BY groups rows with the same values so that aggregates are calculated per group.",
+              "keywords": ["group by", "per group", "groups rows", "same values"],
+              "weight": 1
+            },
+            {
+              "name": "Order of execution",
+              "description": "The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT and ORDER BY.",
+              "keywords": ["order of execution", "execution order", "from, where, group by", "from then where", "logical order", "processing order"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is an index in a database and what are its advantages and disadvantages?",
+          "difficulty": "medium",
+          "reference_answer": "An index is a data structure, usually a B-tree, that speeds up data retrieval from a table without scanning every row, like the index of a book. It is created with CREATE INDEX on columns that are often used in WHERE, JOIN and ORDER BY clauses. A clustered index decides the physical order of rows and a table can have only one, such as the primary key in InnoDB, while a non-clustered index is a separate structure that stores pointers to the rows. The trade-off is that indexes make SELECT queries faster but slow down INSERT, UPDATE and DELETE and use extra storage, so you should not index every column.",
+          "concepts": [
+            {
+              "name": "Speeds up retrieval",
+              "description": "An index lets the database find rows quickly instead of performing a full table scan.",
+              "keywords": ["speeds up", "speed up retrieval", "faster retrieval", "full table scan", "avoids scanning every row", "quick lookup", "fast data retrieval"],
+              "weight": 3
+            },
+            {
+              "name": "B-tree structure",
+              "description": "Indexes are commonly implemented as B-tree or B+ tree structures.",
+              "keywords": ["b-tree", "b+ tree", "b tree", "balanced tree", "btree"],
+              "weight": 1
+            },
+            {
+              "name": "Clustered and non-clustered",
+              "description": "A clustered index defines the physical order of rows and there is only one per table, while a non-clustered index is stored separately with pointers to rows.",
+              "keywords": ["clustered", "non-clustered", "physical order", "pointer"],
+              "weight": 2
+            },
+            {
+              "name": "Disadvantages",
+              "description": "Indexes slow down INSERT, UPDATE and DELETE operations and consume extra storage.",
+              "keywords": ["slow down", "slows down inserts", "slow down insert", "slows write", "extra storage", "more storage", "write overhead", "slower writes"],
+              "weight": 2
+            },
+            {
+              "name": "Choosing columns",
+              "description": "Indexes should be created on columns frequently used in WHERE, JOIN and ORDER BY, and composite or unique indexes can also be used.",
+              "keywords": ["where clause", "join columns", "order by columns", "composite index", "create index", "unique index", "frequently queried columns"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is a subquery, and what is a correlated subquery?",
+          "difficulty": "medium",
+          "reference_answer": "A subquery is a query nested inside another query, placed in the WHERE, FROM or SELECT clause and enclosed in parentheses. A normal, non-correlated subquery is independent of the outer query and runs once, and its result is used by the outer query, for example WHERE salary > (SELECT AVG(salary) FROM emp). A correlated subquery refers to columns of the outer query, so it is executed once for every row of the outer query and can be slower. Subqueries are often used with IN, EXISTS, ANY and ALL. Many subqueries can be rewritten as joins, which often perform better.",
+          "concepts": [
+            {
+              "name": "Subquery definition",
+              "description": "A subquery is a query nested inside another query and written inside parentheses.",
+              "keywords": ["subquery", "nested query", "inner query", "parentheses"],
+              "weight": 3
+            },
+            {
+              "name": "Non-correlated subquery",
+              "description": "An independent subquery runs once and passes its result to the outer query.",
+              "keywords": ["independent of the outer query", "independent subquery", "runs once", "executed once", "non-correlated", "uncorrelated", "avg(salary)"],
+              "weight": 2
+            },
+            {
+              "name": "Correlated subquery",
+              "description": "A correlated subquery depends on the outer query and is executed once for each row of the outer query.",
+              "keywords": ["correlated subquery", "refers to the outer query", "outer query's columns", "once for each row", "executed for each row", "depends on the outer query"],
+              "weight": 3
+            },
+            {
+              "name": "Operators used",
+              "description": "Subqueries are commonly used with IN, EXISTS, ANY and ALL operators.",
+              "keywords": ["in operator", "exists operator", "exists", "any and all", "in, exists", "used with in", "with in and exists"],
+              "weight": 1
+            },
+            {
+              "name": "Subquery versus join",
+              "description": "Many subqueries can be rewritten as joins, which are often more efficient.",
+              "keywords": ["rewritten as joins", "rewritten as a join", "replaced with a join", "rewrite as join", "convert to join", "joins are faster", "join is more efficient"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "How do you find the second highest salary from an Employee table in SQL?",
+          "difficulty": "medium",
+          "reference_answer": "One approach is to use a subquery with MAX: SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees), which returns the largest salary below the maximum. In MySQL another approach is SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1. To find the Nth highest salary in general, use the DENSE_RANK window function to rank salaries in descending order and select the row with rank N, which handles ties correctly. Using DISTINCT ensures that duplicate salary values are not counted twice.",
+          "concepts": [
+            {
+              "name": "Subquery with MAX",
+              "description": "Select the maximum salary that is less than the overall maximum salary using a nested query.",
+              "keywords": ["max(salary)", "maximum salary", "subquery", "less than the maximum", "salary <", "nested select", "where salary <"],
+              "weight": 3
+            },
+            {
+              "name": "ORDER BY with LIMIT and OFFSET",
+              "description": "Sort salaries in descending order and use LIMIT 1 OFFSET 1 to skip the highest and return the second.",
+              "keywords": ["order by", "order by desc", "descending order", "limit 1 offset 1", "limit and offset", "offset 1"],
+              "weight": 3
+            },
+            {
+              "name": "DENSE_RANK window function",
+              "description": "DENSE_RANK assigns ranks to salaries in descending order so any Nth highest salary can be selected.",
+              "keywords": ["dense_rank", "window function", "rank()", "nth highest", "ranking function"],
+              "weight": 2
+            },
+            {
+              "name": "Handling duplicates",
+              "description": "DISTINCT or DENSE_RANK is needed so that duplicate salaries and ties do not give a wrong answer.",
+              "keywords": ["distinct", "handle ties", "handles ties", "duplicate salaries", "duplicate values", "same salary"],
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between UNION and UNION ALL?",
+          "difficulty": "easy",
+          "reference_answer": "UNION combines the results of two or more SELECT statements into one result set and removes duplicate rows, which requires extra work such as sorting or comparing, so it is slower. UNION ALL also combines the results but keeps all duplicates, so it is faster. For both, the SELECT statements must have the same number of columns with compatible data types in the same order. The column names of the final result are taken from the first SELECT statement.",
+          "concepts": [
+            {
+              "name": "UNION removes duplicates",
+              "description": "UNION combines the result sets of SELECT statements and removes duplicate rows.",
+              "keywords": ["removes duplicate rows", "removes duplicates", "remove duplicates", "eliminates duplicates", "distinct rows", "duplicate rows are removed"],
+              "weight": 3
+            },
+            {
+              "name": "UNION ALL keeps duplicates",
+              "description": "UNION ALL combines result sets and keeps all rows including duplicates.",
+              "keywords": ["keeps all rows", "union all keeps", "keeps duplicates", "retains duplicates", "includes duplicates", "does not remove duplicates", "allows duplicates"],
+              "weight": 3
+            },
+            {
+              "name": "Performance",
+              "description": "UNION ALL is faster than UNION because it does not need to check for and remove duplicates.",
+              "keywords": ["union all is faster", "faster than union", "union is slower", "slower because", "removing duplicates takes time", "extra sorting"],
+              "weight": 1
+            },
+            {
+              "name": "Rules for combining",
+              "description": "The SELECT statements must have the same number of columns, compatible data types and the same column order.",
+              "keywords": ["same number of columns", "equal number of columns", "compatible data types", "same data type", "same column order", "same order of columns"],
+              "weight": 2
+            },
+            {
+              "name": "Column names",
+              "description": "The column names in the final result come from the first SELECT statement.",
+              "keywords": ["first select", "column names", "first query"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What is a view in SQL and what are its advantages?",
+          "difficulty": "medium",
+          "reference_answer": "A view is a virtual table defined by a stored SELECT query. It does not store data itself, unless it is a materialized view, and it always shows the current data of the underlying tables. It is created with CREATE VIEW. Views simplify complex queries by hiding joins and calculations, improve security by exposing only selected columns or rows, and provide logical data independence. Simple views can be updated, but views that use joins, GROUP BY, aggregate functions or DISTINCT are usually not updatable.",
+          "concepts": [
+            {
+              "name": "Virtual table",
+              "description": "A view is a virtual table based on the result of a stored SELECT query and is created with CREATE VIEW.",
+              "keywords": ["virtual table", "select query", "create view", "stored query"],
+              "weight": 3
+            },
+            {
+              "name": "Does not store data",
+              "description": "A view does not hold data itself and shows the current data of the base tables, except for materialized views.",
+              "keywords": ["does not store", "current data", "materialized", "base table"],
+              "weight": 1
+            },
+            {
+              "name": "Simplifies queries",
+              "description": "Views hide complex joins and calculations so queries can be reused easily.",
+              "keywords": ["simplifies queries", "simplify complex queries", "complex query", "reusable", "reuse the query", "hides complexity", "hide joins"],
+              "weight": 2
+            },
+            {
+              "name": "Security",
+              "description": "Views improve security by restricting which rows and columns users can see.",
+              "keywords": ["improves security", "improve security", "restrict access", "limit access", "hide columns", "hide sensitive", "expose only selected columns"],
+              "weight": 2
+            },
+            {
+              "name": "Updatability",
+              "description": "Simple views can be updated, but views with joins, GROUP BY or aggregates are generally not updatable.",
+              "keywords": ["updatable", "not updatable", "update a view", "views with joins", "group by", "aggregate functions"],
+              "weight": 2
+            }
+          ]
+        },
+        {
+          "text": "What is the difference between a stored procedure, a function and a trigger?",
+          "difficulty": "medium",
+          "reference_answer": "A stored procedure is a precompiled set of SQL statements saved in the database and run with the CALL statement. It can take IN, OUT and INOUT parameters, may or may not return a value, and can perform DML operations and transactions. A function must return a single value and can be used inside SQL statements such as SELECT, which makes it suitable for calculations. A trigger is a special routine that fires automatically before or after an INSERT, UPDATE or DELETE event on a table and cannot be called manually. Triggers are used for auditing and enforcing business rules, and procedures give reuse, better performance, security and less network traffic.",
+          "concepts": [
+            {
+              "name": "Stored procedure",
+              "description": "A stored procedure is a precompiled group of SQL statements run with CALL, which accepts parameters and may or may not return a value.",
+              "keywords": ["stored procedure", "call statement", "call procedure", "precompiled", "in, out, inout", "parameters", "executed with call"],
+              "weight": 3
+            },
+            {
+              "name": "Function",
+              "description": "A function must return a value and can be used inside SQL statements such as SELECT.",
+              "keywords": ["function", "return value", "used in select", "returns a single value"],
+              "weight": 2
+            },
+            {
+              "name": "Trigger",
+              "description": "A trigger runs automatically before or after INSERT, UPDATE or DELETE events and cannot be called manually.",
+              "keywords": ["trigger", "fires automatically", "executes automatically", "automatically on", "insert update delete", "before insert", "after update", "before or after"],
+              "weight": 3
+            },
+            {
+              "name": "Key differences",
+              "description": "Procedures are called explicitly, functions are used in expressions and triggers are fired by events.",
+              "keywords": ["called explicitly", "called manually", "cannot be called manually", "fired by an event", "event-driven", "triggered by events", "invoked automatically"],
+              "weight": 1
+            },
+            {
+              "name": "Benefits",
+              "description": "Stored routines promote reuse, improve performance, add security and reduce network traffic.",
+              "keywords": ["code reuse", "reusability", "better performance", "less network traffic", "reduced network traffic", "improved security", "precompiled so faster"],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "text": "What are transaction isolation levels and the concurrency problems they prevent?",
+          "difficulty": "hard",
+          "reference_answer": "Isolation levels control how much a transaction is isolated from other concurrent transactions, trading consistency against performance. The main concurrency problems are dirty read, where a transaction reads uncommitted data of another transaction, non-repeatable read, where reading the same row twice gives different values, and phantom read, where a repeated query returns new rows. The four standard levels are READ UNCOMMITTED, which allows all three problems, READ COMMITTED, which prevents dirty reads, REPEATABLE READ, which also prevents non-repeatable reads, and SERIALIZABLE, which prevents all three but gives the lowest concurrency. MySQL InnoDB uses REPEATABLE READ by default and uses MVCC and gap locks to largely avoid phantoms. Higher isolation means more locking and lower throughput.",
+          "concepts": [
+            {
+              "name": "Concurrency problems",
+              "description": "Concurrent transactions can cause dirty reads, non-repeatable reads and phantom reads.",
+              "keywords": ["dirty read", "non-repeatable read", "phantom read", "phantom"],
+              "weight": 3
+            },
+            {
+              "name": "Four isolation levels",
+              "description": "The standard levels are READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE, each preventing more problems than the previous one.",
+              "keywords": ["read uncommitted", "read committed", "repeatable read", "serializable"],
+              "weight": 3
+            },
+            {
+              "name": "MySQL default",
+              "description": "MySQL InnoDB uses REPEATABLE READ by default and relies on MVCC to provide consistent reads.",
+              "keywords": ["innodb", "default isolation level", "default level", "mvcc", "repeatable read is the default"],
+              "weight": 1
+            },
+            {
+              "name": "Consistency versus performance",
+              "description": "Higher isolation gives better consistency but needs more locking and reduces concurrency and throughput.",
+              "keywords": ["lower performance", "more locking", "reduces concurrency", "lower throughput", "trade-off", "tradeoff", "consistency versus performance"],
+              "weight": 2
+            },
+            {
+              "name": "Isolation purpose",
+              "description": "Isolation ensures concurrent transactions do not see each other's intermediate changes.",
+              "keywords": ["isolation", "concurrent transactions", "intermediate"],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
