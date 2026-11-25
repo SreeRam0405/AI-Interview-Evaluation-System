@@ -7,6 +7,8 @@ from sqlalchemy.orm import Session
 from .config import settings
 from .database import get_db
 
+from .routes import auth
+
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -34,3 +36,5 @@ def health(db: Session = Depends(get_db)):
         "status": "ok",
         "database": "connected"
     }
+
+app.include_router(auth.router)
