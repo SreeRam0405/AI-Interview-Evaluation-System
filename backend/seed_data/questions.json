@@ -452,25 +452,25 @@
               "name": "Encapsulation",
               "description": "Encapsulation bundles data and methods in a class and restricts direct access to internal data using underscore conventions and name mangling.",
               "keywords": ["encapsulation", "private variables", "private members", "single underscore", "double underscore", "name mangling", "data hiding", "bundling data and methods"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Inheritance",
               "description": "Inheritance allows a child class to reuse and extend the attributes and methods of a parent class, with super() used to call the parent.",
               "keywords": ["inheritance", "child class", "parent class", "derived class", "base class", "super()", "reuse code", "extends the parent"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Polymorphism",
               "description": "Polymorphism lets the same method name behave differently in different classes through overriding and duck typing.",
               "keywords": ["polymorphism", "overriding", "duck typing", "many forms"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Abstraction",
               "description": "Abstraction hides implementation details and shows only essential features, using abstract base classes from the abc module.",
               "keywords": ["abstraction", "abstract class", "abstract base class", "abc module", "abstractmethod", "hide implementation", "hides implementation details", "essential features"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Class and object",
@@ -712,19 +712,19 @@
               "name": "DDL",
               "description": "DDL commands such as CREATE, ALTER, DROP and TRUNCATE define or change the structure of database objects.",
               "keywords": ["ddl", "data definition language", "create table", "alter table", "drop table", "define structure", "defines the structure"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "DML",
               "description": "DML commands such as INSERT, UPDATE and DELETE add, modify or remove data in tables.",
               "keywords": ["dml", "data manipulation language", "insert, update", "insert update delete", "insert into", "modify data", "manipulates data"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "DQL",
               "description": "DQL uses the SELECT command to retrieve data from tables.",
               "keywords": ["dql", "data query language", "select command", "select statement", "retrieve data", "fetch data"],
-              "weight": 1
+              "weight": 3
             },
             {
               "name": "DCL",
@@ -823,25 +823,25 @@
               "name": "Atomicity",
               "description": "A transaction is all or nothing, and if any part fails the entire transaction is rolled back.",
               "keywords": ["atomicity", "all or nothing", "rollback", "atomic"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Consistency",
               "description": "A transaction moves the database from one valid state to another and keeps all constraints satisfied.",
               "keywords": ["consistency", "valid state", "one valid state to another", "maintains constraints", "database consistent", "integrity constraints"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Isolation",
               "description": "Concurrent transactions are executed so that they do not interfere with each other.",
               "keywords": ["isolation", "concurrent transactions", "do not interfere", "not interfere", "interfere with each other"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Durability",
               "description": "Once committed, the changes are permanent and survive system crashes, using transaction logs.",
               "keywords": ["durability", "permanent", "permanently saved", "committed changes", "survive a crash", "after a crash", "transaction log", "write-ahead log"],
-              "weight": 2
+              "weight": 3
             },
             {
               "name": "Transaction example",

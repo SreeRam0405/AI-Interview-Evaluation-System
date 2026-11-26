@@ -11,6 +11,8 @@ from .routes import auth
 
 from .routes import auth, questions
 
+from .routes import auth, questions, sessions
+
 
 # Initialize FastAPI application
 app = FastAPI(
@@ -43,3 +45,5 @@ app.include_router(auth.router)
 
 app.include_router(auth.router)
 app.include_router(questions.router)
+
+app.include_router(sessions.router)
