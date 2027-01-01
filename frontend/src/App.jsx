@@ -1,4 +1,11 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+} from "react-router-dom";
 import { AuthProvider } from "./AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
@@ -8,11 +15,24 @@ import StartInterview from "./pages/StartInterview";
 import Interview from "./pages/Interview";
 import SessionSummary from "./pages/SessionSummary";
 
+const Showcase = import.meta.env.DEV
+  ? lazy(() => import("./pages/Showcase"))
+  : null;
 export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          {import.meta.env.DEV && (
+            <Route
+              path="/dev/ui"
+              element={
+                <Suspense>
+                  <Showcase />
+                </Suspense>
+              }
+            />
+          )}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

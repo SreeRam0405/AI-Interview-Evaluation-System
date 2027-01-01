@@ -1,8 +1,7 @@
-
 /* =========================================
    AI INTERVIEW EVALUATION SYSTEM
    Global Design System
-   Phase 4.1B
+   Obsidian Lime
 ========================================= */
 
 /* 1. Light theme */
@@ -10,51 +9,45 @@
 :root {
   color-scheme: light;
 
-  --app-background: #f8fafc;
+  --app-background: #f4f6ef;
   --app-surface: #ffffff;
-  --app-surface-hover: #f1f5f9;
-  --app-surface-secondary: #eef2ff;
+  --app-surface-hover: #edf1e9;
+  --app-surface-secondary: #e7ede3;
 
-  --app-primary: #4f46e5;
-  --app-primary-hover: #4338ca;
-  --app-primary-text: #4f46e5;
-  --app-primary-soft: #eef2ff;
-  --app-on-primary: #ffffff;
+  --app-primary: #c6f85b;
+  --app-primary-hover: #b5eb42;
+  --app-primary-text: #396014;
+  --app-primary-soft: #e5f3cc;
+  --app-on-primary: #1b290d;
 
-  --app-accent: #0e7490;
+  --app-accent: #527c68;
 
-  --app-text: #0f172a;
-  --app-text-secondary: #475569;
-  --app-text-muted: #64748b;
+  --app-text: #151c16;
+  --app-text-secondary: #505e54;
+  --app-text-muted: #627063;
 
-  --app-border: #e2e8f0;
-  --app-border-strong: #94a3b8;
+  --app-border: #dce3d9;
+  --app-border-strong: #818e80;
 
-  --app-success: #15803d;
-  --app-success-soft: #dcfce7;
+  --app-success: #17633c;
+  --app-success-soft: #dcf6e8;
 
-  --app-warning: #a16207;
-  --app-warning-soft: #fef3c7;
+  --app-warning: #754407;
+  --app-warning-soft: #fff0d2;
 
-  --app-danger: #dc2626;
-  --app-danger-soft: #fee2e2;
+  --app-danger: #a92332;
+  --app-danger-soft: #ffe6e6;
 
-  --app-info: #0369a1;
-  --app-info-soft: #e0f2fe;
+  --app-info: #255a67;
+  --app-info-soft: #dff1f4;
 
-  --app-focus: #6366f1;
+  --app-focus: #4b7417;
 
-  --app-shadow-sm:
-    0 1px 2px rgb(15 23 42 / 0.05);
+  --app-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.05);
 
-  --app-shadow-md:
-    0 4px 16px rgb(15 23 42 / 0.08);
+  --app-shadow-md: 0 4px 16px rgb(15 23 42 / 0.08);
 
-  --app-shadow-lg:
-    0 12px 32px rgb(15 23 42 / 0.12);
-
-  --app-gradient:
-    linear-gradient(135deg, #4f46e5, #7c3aed);
+  --app-shadow-lg: 0 12px 32px rgb(15 23 42 / 0.12);
 }
 
 /* 2. Dark theme */
@@ -62,59 +55,53 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --app-background: #0b1120;
-  --app-surface: #151e30;
-  --app-surface-hover: #1e293b;
-  --app-surface-secondary: #202747;
+  --app-background: #101411;
+  --app-surface: #1a201b;
+  --app-surface-hover: #252e26;
+  --app-surface-secondary: #202820;
 
-  --app-primary: #4f46e5;
-  --app-primary-hover: #4338ca;
-  --app-primary-text: #a5b4fc;
-  --app-primary-soft: #242b51;
-  --app-on-primary: #ffffff;
+  --app-primary: #c6f85b;
+  --app-primary-hover: #d4ff78;
+  --app-primary-text: #c6f85b;
+  --app-primary-soft: #2d401d;
+  --app-on-primary: #101411;
 
-  --app-accent: #22d3ee;
+  --app-accent: #7faf98;
 
-  --app-text: #f8fafc;
-  --app-text-secondary: #cbd5e1;
-  --app-text-muted: #94a3b8;
+  --app-text: #f4f6ee;
+  --app-text-secondary: #becabd;
+  --app-text-muted: #9fac9e;
 
-  --app-border: #2b374d;
-  --app-border-strong: #64748b;
+  --app-border: #303b32;
+  --app-border-strong: #728372;
 
-  --app-success: #4ade80;
-  --app-success-soft: #123524;
+  --app-success: #82e3a8;
+  --app-success-soft: #183927;
 
-  --app-warning: #fbbf24;
-  --app-warning-soft: #3d2d12;
+  --app-warning: #fbd17c;
+  --app-warning-soft: #423414;
 
-  --app-danger: #f87171;
-  --app-danger-soft: #3f1d25;
+  --app-danger: #ff9e9e;
+  --app-danger-soft: #482423;
 
-  --app-info: #38bdf8;
-  --app-info-soft: #12334a;
+  --app-info: #9ad9e4;
+  --app-info-soft: #1b3940;
 
-  --app-focus: #818cf8;
+  --app-focus: #c6f85b;
 
-  --app-shadow-sm:
-    0 1px 3px rgb(0 0 0 / 0.2);
+  --app-shadow-sm: 0 1px 3px rgb(0 0 0 / 0.2);
 
-  --app-shadow-md:
-    0 4px 16px rgb(0 0 0 / 0.25);
+  --app-shadow-md: 0 4px 16px rgb(0 0 0 / 0.25);
 
-  --app-shadow-lg:
-    0 12px 32px rgb(0 0 0 / 0.35);
-
-  --app-gradient:
-    linear-gradient(135deg, #4f46e5, #7c3aed);
+  --app-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.35);
 }
 
 /* 3. Tailwind CSS v4 theme integration */
 
 @theme inline {
-  --font-sans: "Inter Variable", system-ui,
-    -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  --font-sans:
+    "Inter Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
 
   --color-app-bg: var(--app-background);
   --color-app-surface: var(--app-surface);
@@ -219,10 +206,6 @@
 
 /* 6. Reusable custom utilities */
 
-@utility app-gradient {
-  background-image: var(--app-gradient);
-}
-
 @utility app-page {
   min-height: 100vh;
   background-color: var(--app-background);
@@ -252,18 +235,4 @@
 
 @utility app-fade-in {
   animation: app-fade-in 250ms ease-out both;
-}
-
-/* 8. Accessibility: reduced motion */
-
-@media (prefers-reduced-motion: reduce) {
-  .app-fade-in {
-    animation: none;
-  }
-
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-  }
 }
