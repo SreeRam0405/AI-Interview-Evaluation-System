@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import { api } from "../api";
-import { useAuth } from "../AuthContext";
+import { useAuth } from "../auth-context";
 import { difficultyStyle, formatDate } from "../utils";
 
 export default function Dashboard() {

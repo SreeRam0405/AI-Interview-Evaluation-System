@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "./api";
+import { AuthContext } from "./auth-context";
 
-const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
@@ -9,11 +9,8 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(!!localStorage.getItem("token"));
 
   // On first load, if a token exists, ask the backend who it belongs to
-  useEffect(() => {
-    if (!token) {
-      setLoading(false);
-      return;
-    }
+useEffect(() => {
+  if (!token) return;
     api("/api/auth/me", { token })
       .then(setUser)
       .catch(() => logout())
@@ -50,8 +47,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

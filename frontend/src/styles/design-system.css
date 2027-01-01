@@ -1,0 +1,269 @@
+
+/* =========================================
+   AI INTERVIEW EVALUATION SYSTEM
+   Global Design System
+   Phase 4.1B
+========================================= */
+
+/* 1. Light theme */
+
+:root {
+  color-scheme: light;
+
+  --app-background: #f8fafc;
+  --app-surface: #ffffff;
+  --app-surface-hover: #f1f5f9;
+  --app-surface-secondary: #eef2ff;
+
+  --app-primary: #4f46e5;
+  --app-primary-hover: #4338ca;
+  --app-primary-text: #4f46e5;
+  --app-primary-soft: #eef2ff;
+  --app-on-primary: #ffffff;
+
+  --app-accent: #0e7490;
+
+  --app-text: #0f172a;
+  --app-text-secondary: #475569;
+  --app-text-muted: #64748b;
+
+  --app-border: #e2e8f0;
+  --app-border-strong: #94a3b8;
+
+  --app-success: #15803d;
+  --app-success-soft: #dcfce7;
+
+  --app-warning: #a16207;
+  --app-warning-soft: #fef3c7;
+
+  --app-danger: #dc2626;
+  --app-danger-soft: #fee2e2;
+
+  --app-info: #0369a1;
+  --app-info-soft: #e0f2fe;
+
+  --app-focus: #6366f1;
+
+  --app-shadow-sm:
+    0 1px 2px rgb(15 23 42 / 0.05);
+
+  --app-shadow-md:
+    0 4px 16px rgb(15 23 42 / 0.08);
+
+  --app-shadow-lg:
+    0 12px 32px rgb(15 23 42 / 0.12);
+
+  --app-gradient:
+    linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+/* 2. Dark theme */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-background: #0b1120;
+  --app-surface: #151e30;
+  --app-surface-hover: #1e293b;
+  --app-surface-secondary: #202747;
+
+  --app-primary: #4f46e5;
+  --app-primary-hover: #4338ca;
+  --app-primary-text: #a5b4fc;
+  --app-primary-soft: #242b51;
+  --app-on-primary: #ffffff;
+
+  --app-accent: #22d3ee;
+
+  --app-text: #f8fafc;
+  --app-text-secondary: #cbd5e1;
+  --app-text-muted: #94a3b8;
+
+  --app-border: #2b374d;
+  --app-border-strong: #64748b;
+
+  --app-success: #4ade80;
+  --app-success-soft: #123524;
+
+  --app-warning: #fbbf24;
+  --app-warning-soft: #3d2d12;
+
+  --app-danger: #f87171;
+  --app-danger-soft: #3f1d25;
+
+  --app-info: #38bdf8;
+  --app-info-soft: #12334a;
+
+  --app-focus: #818cf8;
+
+  --app-shadow-sm:
+    0 1px 3px rgb(0 0 0 / 0.2);
+
+  --app-shadow-md:
+    0 4px 16px rgb(0 0 0 / 0.25);
+
+  --app-shadow-lg:
+    0 12px 32px rgb(0 0 0 / 0.35);
+
+  --app-gradient:
+    linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+/* 3. Tailwind CSS v4 theme integration */
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui,
+    -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --color-app-bg: var(--app-background);
+  --color-app-surface: var(--app-surface);
+  --color-app-hover: var(--app-surface-hover);
+  --color-app-secondary: var(--app-surface-secondary);
+
+  --color-app-primary: var(--app-primary);
+  --color-app-primary-hover: var(--app-primary-hover);
+  --color-app-primary-text: var(--app-primary-text);
+  --color-app-primary-soft: var(--app-primary-soft);
+  --color-app-on-primary: var(--app-on-primary);
+
+  --color-app-accent: var(--app-accent);
+
+  --color-app-text: var(--app-text);
+  --color-app-subtext: var(--app-text-secondary);
+  --color-app-muted: var(--app-text-muted);
+
+  --color-app-border: var(--app-border);
+  --color-app-border-strong: var(--app-border-strong);
+
+  --color-app-success: var(--app-success);
+  --color-app-success-soft: var(--app-success-soft);
+
+  --color-app-warning: var(--app-warning);
+  --color-app-warning-soft: var(--app-warning-soft);
+
+  --color-app-danger: var(--app-danger);
+  --color-app-danger-soft: var(--app-danger-soft);
+
+  --color-app-info: var(--app-info);
+  --color-app-info-soft: var(--app-info-soft);
+
+  --color-app-focus: var(--app-focus);
+
+  --shadow-app-sm: var(--app-shadow-sm);
+  --shadow-app-md: var(--app-shadow-md);
+  --shadow-app-lg: var(--app-shadow-lg);
+
+  --radius-app-sm: 8px;
+  --radius-app-md: 12px;
+  --radius-app-lg: 16px;
+  --radius-app-xl: 24px;
+}
+
+/* 4. Manual dark mode selector */
+
+@custom-variant dark (
+  &:where([data-theme="dark"], [data-theme="dark"] *)
+);
+
+/* 5. Global base styling */
+
+@layer base {
+  html {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-family: var(--font-sans);
+    background-color: var(--app-background);
+    color: var(--app-text);
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--app-primary-soft);
+    color: var(--app-primary-text);
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+/* 6. Reusable custom utilities */
+
+@utility app-gradient {
+  background-image: var(--app-gradient);
+}
+
+@utility app-page {
+  min-height: 100vh;
+  background-color: var(--app-background);
+  color: var(--app-text);
+}
+
+@utility app-card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  box-shadow: var(--app-shadow-sm);
+}
+
+/* 7. Reusable animation */
+
+@keyframes app-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility app-fade-in {
+  animation: app-fade-in 250ms ease-out both;
+}
+
+/* 8. Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .app-fade-in {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

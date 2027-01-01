@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
-import { useAuth } from "../AuthContext";
+import { useAuth } from "../auth-context";
 import { difficultyStyle, formatTime } from "../utils";
 
 export default function Interview() {
@@ -25,18 +25,36 @@ export default function Interview() {
           return;
         }
         setSession(s);
-        const firstOpen = s.answers.findIndex((a) => !a.answer_text);
-        setIndex(firstOpen === -1 ? s.answers.length - 1 : firstOpen);
+
+const firstOpen = s.answers.findIndex(
+  (a) => !a.answer_text
+);
+
+setSeconds(0);
+
+setIndex(
+  firstOpen === -1
+    ? s.answers.length - 1
+    : firstOpen
+);
       })
       .catch((e) => setError(e.message));
   }, [id, token, navigate]);
 
   // Timer restarts for every question
-  useEffect(() => {
-    setSeconds(0);
-    const timer = setInterval(() => setSeconds((s) => s + 1), 1000);
-    return () => clearInterval(timer);
-  }, [index]);
+const sessionId = session?.id;
+
+// Run the timer only after the session loads
+useEffect(() => {
+  if (!sessionId) return;
+
+  const timer = setInterval(
+    () => setSeconds((s) => s + 1),
+    1000
+  );
+
+  return () => clearInterval(timer);
+}, [index, sessionId]);
 
   if (error && !session) {
     return (
@@ -71,12 +89,17 @@ export default function Interview() {
         });
       }
       if (isLast) {
-        await api(`/api/sessions/${session.id}/complete`, { method: "POST", token });
-        navigate(`/sessions/${session.id}`);
-      } else {
-        setIndex(index + 1);
-        setText("");
-      }
+  await api(`/api/sessions/${session.id}/complete`, {
+    method: "POST",
+    token,
+  });
+
+  navigate(`/sessions/${session.id}`);
+} else {
+  setSeconds(0);
+  setIndex(index + 1);
+  setText("");
+}
     } catch (e) {
       setError(e.message);
     } finally {

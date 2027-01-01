@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
 import { api } from "../api";
-import { useAuth } from "../AuthContext";
+import { useAuth } from "../auth-context";
 
 const DIFFICULTIES = [
   { value: "mixed", label: "Mixed" },
