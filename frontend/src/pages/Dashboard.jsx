@@ -92,7 +92,7 @@ function Sessions({ sessions, historyOnly }) {
         <Card className="metrics">
           <StatisticCard
             icon={Layers}
-            label="Total sessions"
+            label={sessions.length >= 20 ? "Recent sessions" : "Total sessions"}
             value={sessions.length}
           />
           <StatisticCard
@@ -143,6 +143,7 @@ function Sessions({ sessions, historyOnly }) {
           </Select>
         </div>
       )}
+      {historyOnly && <h2 className="sr-only">Session results</h2>}
       <Card>
         {!sessions.length ? (
           <EmptyState

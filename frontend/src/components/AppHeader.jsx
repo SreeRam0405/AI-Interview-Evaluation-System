@@ -56,7 +56,7 @@ function Navigation({ compact, onNavigate }) {
         )}
         <Tooltip label={compact ? "Profile" : null}>
           <Dropdown
-            label="Profile"
+            label={compact ? "Profile" : "Profile for " + user.full_name}
             trigger={
               <>
                 <Avatar name={user.full_name} />

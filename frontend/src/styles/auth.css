@@ -19,12 +19,47 @@
   gap: 8px;
 }
 .auth-side form {
+  min-width: 0;
   display: grid;
   width: min(100%, 410px);
   margin: auto;
   gap: 20px;
   font-size: 0.92rem;
   padding: 12px 0 clamp(28px, 8vh, 96px);
+}
+@media (max-width: 899px) and (min-height: 720px) {
+  .sign-in {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: clamp(16px, 3vw, 28px);
+  }
+  .sign-in .auth-side {
+    display: contents;
+  }
+  .sign-in header {
+    order: -1;
+  }
+  .sign-in .auth-art {
+    display: grid;
+    place-items: center;
+    width: min(100%, 410px);
+    height: clamp(120px, 20vh, 186px);
+    margin: auto auto 0;
+    border-radius: 18px;
+  }
+  .sign-in .auth-art .brand,
+  .sign-in .auth-copy {
+    display: none;
+  }
+  .sign-in .signal {
+    width: clamp(120px, 20vh, 186px);
+    align-self: center;
+  }
+  .sign-in form {
+    margin-top: 0;
+    padding: 0 0 20px;
+  }
 }
 .auth h1 {
   font-size: clamp(1.75rem, 3vw, 2.35rem);

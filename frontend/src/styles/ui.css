@@ -93,6 +93,10 @@
     border-color: var(--app-focus);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-focus) 20%, transparent);
   }
+  .control:has(:focus-visible) {
+    outline: 2px solid var(--app-focus);
+    outline-offset: 2px;
+  }
   .control:has([aria-invalid="true"]) {
     border-color: var(--app-danger);
   }
@@ -243,6 +247,9 @@
     color: var(--app-primary-text);
     font-weight: 700;
     font-size: 0.8rem;
+  }
+  .avatar::before {
+    content: attr(data-initials);
   }
   .stat {
     display: grid;

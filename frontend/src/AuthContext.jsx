@@ -2,21 +2,28 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { AuthContext } from "./auth-context";
 
-
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(!!localStorage.getItem("token"));
+  const loading = !!token && !user;
 
-  // On first load, if a token exists, ask the backend who it belongs to
-useEffect(() => {
-  if (!token) return;
-    api("/api/auth/me", { token })
-      .then(setUser)
-      .catch(() => logout())
-      .finally(() => setLoading(false));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Ignore stale checks if the visitor signs in while a saved session loads.
+  useEffect(() => {
+    if (!loading) return;
+    let active = true;
+    queueMicrotask(async () => {
+      if (!active) return;
+      try {
+        const profile = await api("/api/auth/me", { token });
+        if (active) setUser(profile);
+      } catch {
+        if (active) logout();
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [loading, token]);
 
   async function login(email, password) {
     const data = await api("/api/auth/login", {
@@ -43,7 +50,9 @@ useEffect(() => {
   }
 
   return (
-    <AuthContext.Provider value={{ token, user, loading, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ token, user, loading, login, register, logout }}
+    >
       {children}
     </AuthContext.Provider>
   );

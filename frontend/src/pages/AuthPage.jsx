@@ -87,7 +87,7 @@ export default function AuthPage({ register }) {
     }
   }
   return (
-    <main className="auth">
+    <main className={register ? "auth" : "auth sign-in"}>
       <div className="stage auth-art">
         <Brand />
         <Signal />

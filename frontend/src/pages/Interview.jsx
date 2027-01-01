@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Timer } from "lucide-react";
 import { api } from "../api";
 import { useAuth } from "../auth-context";
-import { formatTime } from "../utils";
+import { formatTime, MAX_ANSWER_SECONDS, recordedSeconds } from "../utils";
 import {
   Badge,
   Button,
@@ -21,7 +21,7 @@ function QuestionTimer({ started }) {
   const [seconds, setSeconds] = useState(0);
   useEffect(() => {
     const tick = setInterval(
-      () => setSeconds(Math.floor((Date.now() - started) / 1000)),
+      () => setSeconds(recordedSeconds(started, Date.now())),
       1000,
     );
     return () => clearInterval(tick);
@@ -30,6 +30,7 @@ function QuestionTimer({ started }) {
     <span className="clock" role="timer" aria-label="Question time">
       <Timer size={17} />
       {formatTime(seconds)}
+      {seconds === MAX_ANSWER_SECONDS && " (time limit)"}
     </span>
   );
 }
@@ -145,13 +146,12 @@ function Workspace({ session }) {
     setError("");
     try {
       if (answer) {
-        const elapsed = Math.floor((Date.now() - started) / 1000);
         await api(path + "/answers/" + current.id, {
           method: "PUT",
           token,
           body: {
             ...answer,
-            time_taken_seconds: Math.max(0, Math.min(3600, elapsed)),
+            time_taken_seconds: recordedSeconds(started, Date.now()),
           },
         });
       }

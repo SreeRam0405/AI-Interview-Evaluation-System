@@ -155,12 +155,12 @@
     width: 100%;
   }
   .banner .signal {
-    right: -10px;
-    top: 22px;
-    width: 110px;
+    right: 4px;
+    top: 40px;
+    width: 76px;
   }
   .banner h2 {
-    max-width: 80%;
+    max-width: calc(100% - 42px);
   }
   .metrics {
     padding: 16px 0;
@@ -194,7 +194,7 @@
     font-size: 1.05rem;
   }
   .dashboard .section-heading {
-    gap: 4px;
+    gap: 10px;
   }
   .dashboard .section-heading .btn-ghost {
     padding: 5px;

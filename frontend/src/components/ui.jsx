@@ -1,5 +1,4 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { AlertCircle, Eye, EyeOff, LoaderCircle, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "../cn";
@@ -173,7 +172,7 @@ export function Modal({ open, onClose, title, children, className }) {
     dialog.showModal();
     return () => dialog.close();
   }, [open]);
-  return createPortal(
+  return (
     <dialog
       ref={ref}
       aria-labelledby={id}
@@ -197,8 +196,7 @@ export function Modal({ open, onClose, title, children, className }) {
         </div>
         {children}
       </div>
-    </dialog>,
-    document.body,
+    </dialog>
   );
 }
 
@@ -236,17 +234,14 @@ export function ProgressBar({ value, max = 100, label }) {
 }
 
 export function Avatar({ name }) {
-  return (
-    <span aria-hidden className="avatar">
-      {name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((word) => Array.from(word)[0])
-        .join("")
-        .toUpperCase()}
-    </span>
-  );
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toUpperCase();
+  return <span aria-hidden className="avatar" data-initials={initials} />;
 }
 
 export function Tabs({ label, items }) {

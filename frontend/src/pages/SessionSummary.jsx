@@ -8,19 +8,14 @@ import {
 } from "lucide-react";
 import { Badge, Card, StatisticCard, Button } from "../components/ui";
 import SessionLoader from "../components/SessionLoader";
-import { formatTime, formatDate } from "../utils";
+import { formatTime, formatDate, reviewStats } from "../utils";
 import "../styles/practice.css";
 
 function Review({ session }) {
   const { answers, category_name: name, difficulty, status } = session;
   const done = status === "completed";
-  const answered = answers.filter((a) => a.answer_text);
-  const durations = answered
-    .map((a) => a.time_taken_seconds)
-    .filter((s) => s != null);
-  const time = durations.length
-    ? formatTime(durations.reduce((a, b) => a + b, 0))
-    : "—";
+  const { answered, remaining, duration } = reviewStats(answers);
+  const time = duration == null ? "—" : formatTime(duration);
   return (
     <main className="page review">
       <header className="section-heading">
@@ -54,15 +49,11 @@ function Review({ session }) {
         )}
       </header>
       <Card className="metrics">
-        <StatisticCard
-          label="Answered"
-          icon={CircleCheck}
-          value={answered.length}
-        />
+        <StatisticCard label="Answered" icon={CircleCheck} value={answered} />
         <StatisticCard
           label={done ? "Skipped" : "Unanswered"}
           icon={SkipForward}
-          value={answers.length - answered.length}
+          value={remaining}
         />
         <StatisticCard label="Recorded time" icon={Timer} value={time} />
       </Card>
