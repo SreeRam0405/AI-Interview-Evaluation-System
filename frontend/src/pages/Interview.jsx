@@ -1,202 +1,253 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
+import { ArrowLeft, ArrowRight, Timer } from "lucide-react";
 import { api } from "../api";
-import { ThemeToggle } from "../components/ThemeToggle";
 import { useAuth } from "../auth-context";
-import { difficultyStyle, formatTime } from "../utils";
+import { formatTime } from "../utils";
+import {
+  Badge,
+  Button,
+  Modal,
+  ProgressBar,
+  Textarea,
+  Alert,
+} from "../components/ui";
+import SessionLoader from "../components/SessionLoader";
+import { ThemeToggle } from "../components/ThemeToggle";
+import Signal from "../components/Signal";
+import "../styles/practice.css";
 
-export default function Interview() {
-  const { id } = useParams();
-  const { token } = useAuth();
-  const navigate = useNavigate();
-
-  const [session, setSession] = useState(null);
-  const [index, setIndex] = useState(0);
-  const [text, setText] = useState("");
+function QuestionTimer({ started }) {
   const [seconds, setSeconds] = useState(0);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-
-  // Load the session; jump to the first unanswered question (resume support)
   useEffect(() => {
-    api(`/api/sessions/${id}`, { token })
-      .then((s) => {
-        if (s.status === "completed") {
-          navigate(`/sessions/${s.id}`, { replace: true });
-          return;
-        }
-        setSession(s);
-
-const firstOpen = s.answers.findIndex(
-  (a) => !a.answer_text
-);
-
-setSeconds(0);
-
-setIndex(
-  firstOpen === -1
-    ? s.answers.length - 1
-    : firstOpen
-);
-      })
-      .catch((e) => setError(e.message));
-  }, [id, token, navigate]);
-
-  // Timer restarts for every question
-const sessionId = session?.id;
-
-// Run the timer only after the session loads
-useEffect(() => {
-  if (!sessionId) return;
-
-  const timer = setInterval(
-    () => setSeconds((s) => s + 1),
-    1000
-  );
-
-  return () => clearInterval(timer);
-}, [index, sessionId]);
-
-  if (error && !session) {
-    return (
-      <div className="min-h-screen bg-app-bg p-10 text-app-text">
-        <p className="rounded-app-md bg-app-danger-soft p-3 text-app-danger">{error}</p>
-        <Link to="/dashboard" className="mt-4 inline-block text-app-primary-text hover:underline">
-          Back to dashboard
-        </Link>
-      </div>
+    const tick = setInterval(
+      () => setSeconds(Math.floor((Date.now() - started) / 1000)),
+      1000,
     );
+    return () => clearInterval(tick);
+  }, [started]);
+  return (
+    <span className="clock" role="timer" aria-label="Question time">
+      <Timer size={17} />
+      {formatTime(seconds)}
+    </span>
+  );
+}
+
+// The answer editor owns input mode and draft. A future voice editor can
+// supply a transcript through the same onSubmit interface.
+function TextAnswer({ last, busy, onSubmit }) {
+  const [text, setText] = useState("");
+  const trimmed = text.trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  function submit() {
+    if (trimmed && !busy)
+      onSubmit({ answer_text: trimmed, input_mode: "text" });
   }
-  if (!session) return <p className="min-h-screen bg-app-bg p-10 text-app-subtext">Loading interview...</p>;
+  return (
+    <>
+      <Textarea
+        label="Your answer"
+        rows={6}
+        value={text}
+        readOnly={!!busy}
+        onChange={(e) => setText(e.target.value)}
+        maxLength={5000}
+        placeholder="Explain your reasoning and include an example if you can."
+        onKeyDown={(e) => {
+          if (
+            e.key === "Enter" &&
+            (e.ctrlKey || e.metaKey) &&
+            !e.nativeEvent.isComposing
+          ) {
+            e.preventDefault();
+            submit();
+          }
+        }}
+      />
+      <div className="counts-line">
+        <span>
+          {words} {words === 1 ? "word" : "words"}
+        </span>
+        <span>{text.length} / 5000 characters</span>
+      </div>
+      <div className="answer-actions">
+        <span className="shortcut">
+          <kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> to submit
+        </span>
+        <Button
+          variant="outline"
+          disabled={!!busy}
+          loading={busy === "skip"}
+          onClick={() => onSubmit(null)}
+        >
+          {last ? "Skip & finish" : "Skip"}
+        </Button>
+        <Button
+          disabled={!!busy || !trimmed}
+          loading={busy === "submit"}
+          onClick={submit}
+        >
+          {busy === "submit"
+            ? "Saving…"
+            : last
+              ? "Submit & finish"
+              : "Submit & next"}
+          {!busy && <ArrowRight size={16} />}
+        </Button>
+      </div>
+    </>
+  );
+}
 
-  const answers = session.answers;
-  const current = answers[index];
-  const isLast = index === answers.length - 1;
-  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
+function Workspace({ session }) {
+  const navigate = useNavigate();
+  const { token } = useAuth();
+  // The API leaves skips blank. Only visit unanswered positions on resume.
+  const pending = session.answers.filter((a) => !a.answer_text);
+  const [step, setStep] = useState(0);
+  const [started, setStarted] = useState(Date.now);
+  const [busy, setBusy] = useState("");
+  const [error, setError] = useState("");
+  const [exit, setExit] = useState(false);
+  const heading = useRef(null);
+  const current = pending[step];
+  const last = step === pending.length - 1;
+  const path = "/api/sessions/" + session.id;
+  useEffect(() => {
+    document.title = "Practice · AI Interview Evaluator";
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [step]);
+  useEffect(() => {
+    function key(e) {
+      if (e.key === "Escape" && !busy && !exit) setExit(true);
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [busy, exit]);
 
-  async function goNext(submit) {
-    setSaving(true);
+  async function finish() {
+    setBusy("finish");
     setError("");
     try {
-      if (submit && text.trim()) {
-        await api(`/api/sessions/${session.id}/answers/${current.id}`, {
-          method: "PUT",
-          token,
-          body: {
-            answer_text: text.trim(),
-            input_mode: "text",
-            time_taken_seconds: seconds,
-          },
-        });
-      }
-      if (isLast) {
-  await api(`/api/sessions/${session.id}/complete`, {
-    method: "POST",
-    token,
-  });
-
-  navigate(`/sessions/${session.id}`);
-} else {
-  setSeconds(0);
-  setIndex(index + 1);
-  setText("");
-}
+      await api(path + "/complete", { method: "POST", token });
+      navigate("/sessions/" + session.id, { replace: true });
     } catch (e) {
       setError(e.message);
-    } finally {
-      setSaving(false);
+      setBusy("");
     }
   }
 
-  function handleKeyDown(e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && text.trim() && !saving) {
-      goNext(true);
+  async function advance(answer) {
+    if (busy) return;
+    setBusy(answer ? "submit" : "skip");
+    setError("");
+    try {
+      if (answer) {
+        const elapsed = Math.floor((Date.now() - started) / 1000);
+        await api(path + "/answers/" + current.id, {
+          method: "PUT",
+          token,
+          body: {
+            ...answer,
+            time_taken_seconds: Math.max(0, Math.min(3600, elapsed)),
+          },
+        });
+      }
+      setStep(step + 1);
+      if (last) await finish();
+      else {
+        setStarted(Date.now());
+        setBusy("");
+      }
+    } catch (e) {
+      setError(e.message);
+      setBusy("");
     }
   }
 
   return (
-    <div className="min-h-screen bg-app-bg text-app-text">
-      <div className="mx-auto max-w-3xl px-4 py-8">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-app-subtext">
-          <Link to="/dashboard" className="hover:text-app-primary-text">
-            ← Exit (your answers are saved)
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-app-surface px-3 py-1 font-mono text-app-text shadow-app-sm">
-              ⏱ {formatTime(seconds)}
-            </span>
-            <ThemeToggle />
+    <main className="room">
+      <header className="section-heading">
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => setExit(true)}
+          disabled={!!busy}
+        >
+          <ArrowLeft size={16} />
+          Exit
+        </Button>
+        <strong>{session.category_name} interview</strong>
+        <ThemeToggle />
+      </header>
+      {current ? (
+        <section key={current.id} className="question app-fade-in">
+          <div className="flex flex-wrap gap-3 items-center text-sm font-medium mb-3">
+            Question {current.position} of {session.answers.length}
+            <Badge tone={current.question.difficulty}>
+              {current.question.difficulty}
+            </Badge>
+            <QuestionTimer started={started} />
           </div>
-        </div>
-
-        <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="font-medium text-app-text">
-            Question {index + 1} of {answers.length}
-          </span>
-          <span
-            className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-              difficultyStyle[current.question.difficulty]
-            }`}
-          >
-            {current.question.difficulty}
-          </span>
-        </div>
-
-        <div className="h-2 w-full rounded-full bg-app-hover">
-          <div
-            className="h-2 rounded-full bg-app-primary transition-all"
-            style={{ width: `${(index / answers.length) * 100}%` }}
+          <ProgressBar
+            label="Question position"
+            value={current.position}
+            max={session.answers.length}
           />
-        </div>
-
-        <div className="mt-6 rounded-app-xl border border-app-border bg-app-surface p-6 shadow-app-lg">
-          <h2 className="text-xl font-semibold text-app-text">{current.question.text}</h2>
-
-          <textarea
-            aria-label="Your answer"
-            rows={10}
-            maxLength={5000}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Type your answer here. Explain it the way you would in a real interview."
-            className="mt-5 w-full rounded-app-lg border border-app-border-strong bg-app-secondary p-4 text-app-text placeholder:text-app-subtext outline-none focus:border-app-primary focus:ring-2 focus:ring-app-primary/30"
-          />
-          <div className="mt-1 flex justify-between text-xs text-app-subtext">
-            <span>{wordCount} words · Ctrl+Enter to submit</span>
-            <span>{text.length}/5000</span>
+          <div className="prompt stage">
+            <Signal />
+            <h1 tabIndex={-1} ref={heading}>
+              {current.question.text}
+            </h1>
           </div>
-
-          {error && <p className="mt-4 rounded-app-md bg-app-danger-soft p-3 text-sm text-app-danger">{error}</p>}
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-            <button
-              disabled
-              title="Coming soon"
-              className="cursor-not-allowed rounded-app-md border border-dashed border-app-border-strong px-4 py-2 text-sm text-app-subtext"
-            >
-              🎤 Voice answer (coming soon)
-            </button>
-
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => goNext(false)}
-                disabled={saving}
-                className="rounded-app-md border border-app-border-strong px-5 py-2 font-medium text-app-text hover:bg-app-hover disabled:opacity-50"
-              >
-                {isLast ? "Skip & finish" : "Skip"}
-              </button>
-              <button
-                onClick={() => goNext(true)}
-                disabled={saving || !text.trim()}
-                className="rounded-app-md bg-app-primary px-5 py-2 font-semibold text-app-on-primary hover:bg-app-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {saving ? "Saving..." : isLast ? "Submit & finish" : "Submit & next"}
-              </button>
-            </div>
-          </div>
+          <TextAnswer busy={busy} last={last} onSubmit={advance} />
+        </section>
+      ) : (
+        <section className="grid gap-5 justify-items-start py-12">
+          <h1 className="section-title" tabIndex={-1} ref={heading}>
+            Finish your interview
+          </h1>
+          <p>Submitted answers are saved. Finish to review this session.</p>
+          <Button onClick={finish} loading={!!busy}>
+            {busy ? "Finishing…" : "Finish interview"}
+          </Button>
+        </section>
+      )}
+      {error && <Alert>{error}</Alert>}
+      <Modal
+        title="Leave this interview?"
+        open={exit}
+        onClose={() => setExit(false)}
+      >
+        <p className="text-app-subtext">
+          Submitted answers are saved. Your current draft will be lost. You can
+          resume from the first unanswered question.
+        </p>
+        <div className="flex flex-wrap gap-3 justify-end">
+          <Button variant="outline" onClick={() => setExit(false)}>
+            Keep practicing
+          </Button>
+          <Button onClick={() => navigate("/dashboard", { replace: true })}>
+            Leave interview
+          </Button>
         </div>
-      </div>
-    </div>
+      </Modal>
+    </main>
+  );
+}
+
+export default function Interview() {
+  return (
+    <SessionLoader>
+      {(session) =>
+        session.status === "completed" ? (
+          <Navigate replace to={"/sessions/" + session.id} />
+        ) : (
+          <Workspace key={session.id} session={session} />
+        )
+      }
+    </SessionLoader>
   );
 }

@@ -1,130 +1,110 @@
-import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import {
+  Check,
+  CircleCheck,
+  SkipForward,
+  Timer,
+  RotateCcw,
+  ArrowRight,
+} from "lucide-react";
+import { Badge, Card, StatisticCard, Button } from "../components/ui";
+import SessionLoader from "../components/SessionLoader";
+import { formatTime, formatDate } from "../utils";
+import "../styles/practice.css";
 
-import { api } from "../api";
-import { useAuth } from "../auth-context";
-import { difficultyStyle, formatTime } from "../utils";
-
-export default function SessionSummary() {
-  const { id } = useParams();
-  const { token } = useAuth();
-  const [session, setSession] = useState(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    api(`/api/sessions/${id}`, { token })
-      .then(setSession)
-      .catch((e) => setError(e.message));
-  }, [id, token]);
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-app-bg p-10 text-app-text">
-        <p className="rounded-app-md bg-app-danger-soft p-3 text-app-danger">
-          {error}
-        </p>
-        <Link
-          to="/dashboard"
-          className="mt-4 inline-block text-app-primary-text hover:underline"
-        >
-          Back to dashboard
-        </Link>
-      </div>
-    );
-  }
-  if (!session)
-    return (
-      <p className="min-h-screen bg-app-bg p-10 text-app-subtext">Loading...</p>
-    );
-
-  const answered = session.answers.filter((a) => a.answer_text).length;
-  const totalSeconds = session.answers.reduce(
-    (sum, a) => sum + (a.time_taken_seconds || 0),
-    0,
-  );
-
+function Review({ session }) {
+  const { answers, category_name: name, difficulty, status } = session;
+  const done = status === "completed";
+  const answered = answers.filter((a) => a.answer_text);
+  const durations = answered
+    .map((a) => a.time_taken_seconds)
+    .filter((s) => s != null);
+  const time = durations.length
+    ? formatTime(durations.reduce((a, b) => a + b, 0))
+    : "—";
   return (
-    <div className="min-h-screen bg-app-bg text-app-text">
-      <main className="mx-auto max-w-3xl px-4 py-10">
-        {session.status !== "completed" && (
-          <div className="mb-6 rounded-app-lg bg-app-warning-soft p-4 text-sm text-app-warning">
-            This interview is not finished.{" "}
-            <Link
-              to={`/interview/${session.id}`}
-              className="font-semibold underline"
-            >
-              Continue
-            </Link>
+    <main className="page review">
+      <header className="section-heading">
+        <div>
+          <p className="eyebrow flex items-center gap-2 mb-3">
+            {done && (
+              <span className="finish">
+                <Check size={17} />
+              </span>
+            )}
+            {done ? "Interview complete" : "Interview in progress"}
+          </p>
+          <h1>{name} interview</h1>
+          <div className="flex flex-wrap gap-3 items-center text-sm text-app-subtext mt-3">
+            <Badge tone={difficulty}>{difficulty}</Badge>
+            {formatDate(session.started_at)}
           </div>
-        )}
-
-        <h1 className="text-3xl font-bold text-app-text">
-          {session.category_name} interview
-        </h1>
-        <p className="mt-2 text-app-subtext">
-          {answered} of {session.num_questions} answered ·{" "}
-          {formatTime(totalSeconds)} total time
-        </p>
-
-        <div className="mt-6 rounded-app-lg border border-dashed border-app-border-strong bg-app-primary-soft p-4 text-sm text-app-primary-text">
-          Scores and feedback for each answer will appear on this page once the
-          evaluation engine is added.
         </div>
-
-        <ol className="mt-8 space-y-5">
-          {session.answers.map((a) => (
-            <li
-              key={a.id}
-              className="rounded-app-xl border border-app-border bg-app-surface p-6 shadow-app-sm"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-app-subtext">
-                  Question {a.position}
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                    difficultyStyle[a.question.difficulty]
-                  }`}
-                >
-                  {a.question.difficulty}
-                </span>
-              </div>
-              <h2 className="mt-2 text-lg font-semibold text-app-text">
-                {a.question.text}
-              </h2>
-
-              {a.answer_text ? (
-                <>
-                  <p className="mt-4 whitespace-pre-wrap rounded-app-lg bg-app-secondary p-4 text-app-text">
-                    {a.answer_text}
-                  </p>
-                  <p className="mt-2 text-xs text-app-subtext">
-                    {a.time_taken_seconds != null &&
-                      `Answered in ${formatTime(a.time_taken_seconds)}`}
-                  </p>
-                </>
-              ) : (
-                <p className="mt-4 italic text-app-subtext">Skipped</p>
-              )}
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-10 flex flex-wrap gap-3">
-          <Link
+        {done ? (
+          <Button
             to="/start"
-            className="rounded-app-lg bg-app-primary px-6 py-3 font-semibold text-app-on-primary hover:bg-app-primary-hover"
+            state={{ subject: name, difficulty, count: answers.length }}
           >
-            Start another interview
-          </Link>
-          <Link
-            to="/dashboard"
-            className="rounded-app-lg border border-app-border-strong px-6 py-3 font-medium text-app-text hover:bg-app-hover"
-          >
-            Dashboard
-          </Link>
-        </div>
-      </main>
-    </div>
+            <RotateCcw size={16} />
+            Practice again
+          </Button>
+        ) : (
+          <Button to={"/interview/" + session.id}>
+            Resume <ArrowRight size={16} />
+          </Button>
+        )}
+      </header>
+      <Card className="metrics">
+        <StatisticCard
+          label="Answered"
+          icon={CircleCheck}
+          value={answered.length}
+        />
+        <StatisticCard
+          label={done ? "Skipped" : "Unanswered"}
+          icon={SkipForward}
+          value={answers.length - answered.length}
+        />
+        <StatisticCard label="Recorded time" icon={Timer} value={time} />
+      </Card>
+      <div>
+        <h2 className="section-title">Answer review</h2>
+        <p className="text-sm text-app-subtext mt-1">
+          AI scores and feedback are unavailable. Times include only recorded
+          answers.
+        </p>
+      </div>
+      <Card as="ol">
+        {answers.map((a) => (
+          <li key={a.id} className="review-item">
+            <div className="flex gap-3 items-center flex-wrap text-sm text-app-subtext">
+              <span>Question {a.position}</span>
+              <Badge tone={a.question.difficulty}>
+                {a.question.difficulty}
+              </Badge>
+              {a.time_taken_seconds != null && (
+                <span className="ml-auto tabular-nums">
+                  {formatTime(a.time_taken_seconds)}
+                </span>
+              )}
+            </div>
+            <h3 className="font-semibold mt-4 mb-3">{a.question.text}</h3>
+            <p className="text-app-subtext whitespace-pre-wrap leading-relaxed">
+              {a.answer_text || (done ? "Skipped" : "Unanswered")}
+            </p>
+          </li>
+        ))}
+      </Card>
+      <div className="flex flex-wrap gap-3">
+        <Button to="/start">New interview</Button>
+        <Button to="/dashboard" variant="outline">
+          Dashboard
+        </Button>
+      </div>
+    </main>
+  );
+}
+export default function SessionSummary() {
+  return (
+    <SessionLoader>{(session) => <Review session={session} />}</SessionLoader>
   );
 }
