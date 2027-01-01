@@ -1,0 +1,105 @@
+.auth {
+  display: grid;
+  min-height: 100dvh;
+  background: var(--app-surface);
+}
+.auth-art {
+  display: none;
+}
+.auth-side {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 3vw, 44px);
+  gap: 36px;
+}
+.auth-side header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.auth-side form {
+  display: grid;
+  width: min(100%, 410px);
+  margin: auto;
+  gap: 20px;
+  font-size: 0.92rem;
+  padding: 12px 0 clamp(28px, 8vh, 96px);
+}
+.auth h1 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.13;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+.strength > div {
+  display: flex;
+  gap: 5px;
+  margin: 2px 0 6px;
+}
+.strength span {
+  height: 4px;
+  flex: 1;
+  background: var(--app-border);
+  border-radius: 2px;
+}
+.strength span[data-active="true"] {
+  background: var(--app-focus);
+}
+@media (max-width: 360px) {
+  .auth .brand {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .auth .themes button {
+    width: 32px;
+  }
+}
+@media (min-width: 900px) {
+  .auth {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+  }
+  .auth-side {
+    padding: 20px 6%;
+  }
+  .auth-side header {
+    justify-content: flex-end;
+  }
+  .auth-side .brand {
+    display: none;
+  }
+  .auth-art {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    border-radius: 24px;
+    padding: clamp(28px, 3.6vw, 70px);
+  }
+  .auth-art .signal {
+    align-self: center;
+    width: min(37vw, 48vh, 510px);
+    animation: app-fade-in 0.8s ease-out;
+  }
+  .auth-copy {
+    animation: app-fade-in 0.55s 0.12s both;
+  }
+  .auth-copy p {
+    font-weight: 570;
+    font-size: clamp(2.4rem, 4.4vw, 5rem);
+    line-height: 1.04;
+    letter-spacing: -0.065em;
+  }
+  .auth-copy em {
+    color: var(--app-primary);
+    font-style: normal;
+  }
+  .auth-copy span {
+    display: block;
+    margin-top: 22px;
+    font-size: clamp(0.85rem, 1.2vw, 1.1rem);
+    color: #c1d2c2;
+  }
+}

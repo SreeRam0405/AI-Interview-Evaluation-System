@@ -1,0 +1,45 @@
+.signal {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.ribbon {
+  animation: orbit 64s linear infinite;
+}
+.signal-wave path {
+  animation: level 2.4s ease-in-out infinite;
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes level {
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+.stage {
+  background-color: #101d16;
+  color: #f4f6ee;
+  background-image: radial-gradient(
+    ellipse at 60% 40%,
+    #284a2c 0%,
+    transparent 62%
+  );
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(#a3da8030 0.85px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(125deg, transparent, #000);
+}
+.stage :focus-visible {
+  outline-color: var(--app-primary);
+}
