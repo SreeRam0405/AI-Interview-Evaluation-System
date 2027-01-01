@@ -1,12 +1,11 @@
-
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import AppHeader from "../components/AppHeader";
+
 import { api } from "../api";
 import { useAuth } from "../auth-context";
 import { difficultyStyle, formatDate } from "../utils";
 
-export default function Dashboard() {
+export default function Dashboard({ historyOnly }) {
   const { user, token } = useAuth();
   const [sessions, setSessions] = useState(null);
   const [error, setError] = useState("");
@@ -19,24 +18,28 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-app-bg text-app-text">
-      <AppHeader />
-
       <main className="mx-auto max-w-5xl px-4 py-10">
-        <h1 className="text-3xl font-bold text-app-text">
-          Hi {user.full_name.split(" ")[0]}, ready to practice?
-        </h1>
+        {!historyOnly && (
+          <>
+            <h1 className="text-3xl font-bold text-app-text">
+              Hi {user.full_name.split(" ")[0]}, ready to practice?
+            </h1>
 
-        <p className="mt-2 text-app-subtext">
-          Pick a subject, answer a few questions, and see how you did.
-        </p>
+            <p className="mt-2 text-app-subtext">
+              Pick a subject, answer a few questions, and see how you did.
+            </p>
 
-        <Link
-          to="/start"
-          className="mt-6 inline-block rounded-app-lg bg-app-primary px-6 py-3 font-semibold text-app-on-primary shadow-app-sm transition-colors hover:bg-app-primary-hover"
-        >
-          Start new interview
-        </Link>
-
+            <Link
+              to="/start"
+              className="mt-6 inline-block rounded-app-lg bg-app-primary px-6 py-3 font-semibold text-app-on-primary shadow-app-sm transition-colors hover:bg-app-primary-hover"
+            >
+              Start new interview
+            </Link>
+          </>
+        )}
+        {historyOnly && (
+          <h1 className="text-3xl font-bold">Interview history</h1>
+        )}
         <h2 className="mt-12 text-xl font-semibold text-app-text">
           Your interviews
         </h2>
@@ -48,14 +51,12 @@ export default function Dashboard() {
         )}
 
         {!sessions && !error && (
-          <p className="mt-4 text-app-subtext">
-            Loading...
-          </p>
+          <p className="mt-4 text-app-subtext">Loading...</p>
         )}
 
         {sessions && sessions.length === 0 && (
           <div className="mt-4 rounded-app-xl border border-dashed border-app-border-strong bg-app-surface p-10 text-center text-app-subtext">
-            No interviews yet. Start your first one above.
+            No interviews yet. Choose Interview practice to get started.
           </div>
         )}
 

@@ -1,3 +1,4 @@
+import AppLayout from "./components/AppHeader";
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
@@ -44,10 +45,14 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/start" element={<StartInterview />} />
+            <Route element={<AppLayout />}>
+              <Route path="/history" element={<Dashboard historyOnly />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/start" element={<StartInterview />} />
+
+              <Route path="/sessions/:id" element={<SessionSummary />} />
+            </Route>
             <Route path="/interview/:id" element={<Interview />} />
-            <Route path="/sessions/:id" element={<SessionSummary />} />
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />

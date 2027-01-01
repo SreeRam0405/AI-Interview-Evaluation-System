@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import AppHeader from "../components/AppHeader";
+
 import { api } from "../api";
 import { useAuth } from "../auth-context";
 
@@ -50,7 +50,9 @@ export default function StartInterview() {
   }, [slug, token]);
 
   const countFor = (d) =>
-    d === "mixed" ? questions.length : questions.filter((q) => q.difficulty === d).length;
+    d === "mixed"
+      ? questions.length
+      : questions.filter((q) => q.difficulty === d).length;
   const available = countFor(difficulty);
   const willGet = Math.min(count, available);
 
@@ -72,12 +74,16 @@ export default function StartInterview() {
 
   return (
     <div className="min-h-screen bg-app-bg text-app-text">
-      <AppHeader />
-
       <main className="mx-auto max-w-3xl px-4 py-10">
-        <h1 className="text-3xl font-bold text-app-text">Set up your interview</h1>
+        <h1 className="text-3xl font-bold text-app-text">
+          Set up your interview
+        </h1>
 
-        {error && <p className="mt-4 rounded-app-md bg-app-danger-soft p-3 text-sm text-app-danger">{error}</p>}
+        {error && (
+          <p className="mt-4 rounded-app-md bg-app-danger-soft p-3 text-sm text-app-danger">
+            {error}
+          </p>
+        )}
 
         <section className="mt-8">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-app-subtext">
@@ -91,7 +97,9 @@ export default function StartInterview() {
                 aria-pressed={slug === c.slug}
                 onClick={() => setSlug(c.slug)}
                 className={`rounded-app-xl border-2 bg-app-surface p-5 text-left transition ${
-                  slug === c.slug ? "border-app-primary shadow-app-sm" : "border-app-border hover:border-app-border-strong"
+                  slug === c.slug
+                    ? "border-app-primary shadow-app-sm"
+                    : "border-app-border hover:border-app-border-strong"
                 }`}
               >
                 <p className="text-lg font-semibold text-app-text">{c.name}</p>
@@ -129,7 +137,13 @@ export default function StartInterview() {
           </h2>
           <div className="flex gap-2">
             {COUNTS.map((n) => (
-              <button key={n} type="button" aria-pressed={count === n} onClick={() => setCount(n)} className={pillClass(count === n)}>
+              <button
+                key={n}
+                type="button"
+                aria-pressed={count === n}
+                onClick={() => setCount(n)}
+                className={pillClass(count === n)}
+              >
                 {n}
               </button>
             ))}
