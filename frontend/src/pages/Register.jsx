@@ -1,13 +1,16 @@
+
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth-context";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200";
+  "w-full rounded-app-md border border-app-border-strong bg-app-surface-secondary px-3 py-2 text-app-text outline-none transition-colors focus:border-app-primary focus:ring-2 focus:ring-app-primary/30";
 
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -23,12 +26,14 @@ export default function Register() {
       setError("Password must be at least 8 characters.");
       return;
     }
+
     if (password !== confirm) {
       setError("Passwords do not match.");
       return;
     }
 
     setSubmitting(true);
+
     try {
       await register(fullName, email, password);
       navigate("/dashboard");
@@ -40,54 +45,145 @@ export default function Register() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-md space-y-5 rounded-2xl bg-white p-8 shadow-lg"
-      >
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Practice interviews and track your progress.
-          </p>
-        </div>
+    <div className="flex min-h-screen flex-col bg-app-bg text-app-text">
 
-        {error && (
-          <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>
-        )}
-
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Full name</label>
-          <input required value={fullName} onChange={(e) => setFullName(e.target.value)} className={inputClass} />
-        </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Email</label>
-          <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
-        </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Password</label>
-          <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
-        </div>
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">Confirm password</label>
-          <input type="password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} className={inputClass} />
-        </div>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+      {/* Theme selection */}
+      <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8">
+        <Link
+          to="/"
+          className="text-lg font-bold text-app-primary-text"
         >
-          {submitting ? "Creating account..." : "Sign up"}
-        </button>
+          AI Interview Evaluator
+        </Link>
 
-        <p className="text-center text-sm text-slate-500">
-          Already have an account?{" "}
-          <Link to="/login" className="font-medium text-indigo-600 hover:underline">
-            Log in
-          </Link>
-        </p>
-      </form>
+        <ThemeToggle />
+      </header>
+
+      {/* Registration form */}
+      <main className="flex flex-1 items-center justify-center px-4 py-8">
+        <form
+          onSubmit={handleSubmit}
+          className="w-full max-w-md space-y-5 rounded-app-xl border border-app-border bg-app-surface p-6 shadow-app-lg sm:p-8"
+        >
+          <div>
+            <h1 className="text-2xl font-bold text-app-text">
+              Create your account
+            </h1>
+
+            <p className="mt-1 text-sm text-app-subtext">
+              Practice interviews and track your progress.
+            </p>
+          </div>
+
+          {error && (
+            <p
+              role="alert"
+              className="rounded-app-md bg-app-danger-soft p-3 text-sm text-app-danger"
+            >
+              {error}
+            </p>
+          )}
+
+          {/* Full name */}
+          <div>
+            <label
+              htmlFor="register-name"
+              className="mb-1 block text-sm font-medium text-app-text"
+            >
+              Full name
+            </label>
+
+            <input
+              id="register-name"
+              type="text"
+              autoComplete="name"
+              required
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {/* Email */}
+          <div>
+            <label
+              htmlFor="register-email"
+              className="mb-1 block text-sm font-medium text-app-text"
+            >
+              Email
+            </label>
+
+            <input
+              id="register-email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {/* Password */}
+          <div>
+            <label
+              htmlFor="register-password"
+              className="mb-1 block text-sm font-medium text-app-text"
+            >
+              Password
+            </label>
+
+            <input
+              id="register-password"
+              type="password"
+              autoComplete="new-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {/* Confirm password */}
+          <div>
+            <label
+              htmlFor="register-confirm"
+              className="mb-1 block text-sm font-medium text-app-text"
+            >
+              Confirm password
+            </label>
+
+            <input
+              id="register-confirm"
+              type="password"
+              autoComplete="new-password"
+              required
+              value={confirm}
+              onChange={(e) => setConfirm(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+
+          {/* Submit button */}
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-app-md bg-app-primary py-2.5 font-semibold text-app-on-primary transition-colors hover:bg-app-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {submitting ? "Creating account..." : "Sign up"}
+          </button>
+
+          <p className="text-center text-sm text-app-subtext">
+            Already have an account?{" "}
+            <Link
+              to="/login"
+              className="font-medium text-app-primary-text hover:underline"
+            >
+              Log in
+            </Link>
+          </p>
+        </form>
+      </main>
     </div>
   );
 }

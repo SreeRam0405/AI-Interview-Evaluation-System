@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { useAuth } from "../auth-context";
 import { difficultyStyle, formatTime } from "../utils";
 
@@ -58,15 +59,15 @@ useEffect(() => {
 
   if (error && !session) {
     return (
-      <div className="p-10">
-        <p className="rounded-lg bg-red-50 p-3 text-red-700">{error}</p>
-        <Link to="/dashboard" className="mt-4 inline-block text-indigo-600 hover:underline">
+      <div className="min-h-screen bg-app-bg p-10 text-app-text">
+        <p className="rounded-app-md bg-app-danger-soft p-3 text-app-danger">{error}</p>
+        <Link to="/dashboard" className="mt-4 inline-block text-app-primary-text hover:underline">
           Back to dashboard
         </Link>
       </div>
     );
   }
-  if (!session) return <p className="p-10 text-slate-500">Loading interview...</p>;
+  if (!session) return <p className="min-h-screen bg-app-bg p-10 text-app-subtext">Loading interview...</p>;
 
   const answers = session.answers;
   const current = answers[index];
@@ -114,19 +115,22 @@ useEffect(() => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-app-bg text-app-text">
       <div className="mx-auto max-w-3xl px-4 py-8">
-        <div className="mb-6 flex items-center justify-between text-sm text-slate-500">
-          <Link to="/dashboard" className="hover:text-indigo-600">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-app-subtext">
+          <Link to="/dashboard" className="hover:text-app-primary-text">
             ← Exit (your answers are saved)
           </Link>
-          <span className="rounded-full bg-white px-3 py-1 font-mono shadow-sm">
-            ⏱ {formatTime(seconds)}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-app-surface px-3 py-1 font-mono text-app-text shadow-app-sm">
+              ⏱ {formatTime(seconds)}
+            </span>
+            <ThemeToggle />
+          </div>
         </div>
 
         <div className="mb-2 flex items-center justify-between text-sm">
-          <span className="font-medium text-slate-700">
+          <span className="font-medium text-app-text">
             Question {index + 1} of {answers.length}
           </span>
           <span
@@ -138,53 +142,54 @@ useEffect(() => {
           </span>
         </div>
 
-        <div className="h-2 w-full rounded-full bg-slate-200">
+        <div className="h-2 w-full rounded-full bg-app-hover">
           <div
-            className="h-2 rounded-full bg-indigo-600 transition-all"
+            className="h-2 rounded-full bg-app-primary transition-all"
             style={{ width: `${(index / answers.length) * 100}%` }}
           />
         </div>
 
-        <div className="mt-6 rounded-2xl bg-white p-6 shadow-lg">
-          <h2 className="text-xl font-semibold text-slate-900">{current.question.text}</h2>
+        <div className="mt-6 rounded-app-xl border border-app-border bg-app-surface p-6 shadow-app-lg">
+          <h2 className="text-xl font-semibold text-app-text">{current.question.text}</h2>
 
           <textarea
+            aria-label="Your answer"
             rows={10}
             maxLength={5000}
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type your answer here. Explain it the way you would in a real interview."
-            className="mt-5 w-full rounded-xl border border-slate-300 p-4 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200"
+            className="mt-5 w-full rounded-app-lg border border-app-border-strong bg-app-secondary p-4 text-app-text placeholder:text-app-subtext outline-none focus:border-app-primary focus:ring-2 focus:ring-app-primary/30"
           />
-          <div className="mt-1 flex justify-between text-xs text-slate-400">
+          <div className="mt-1 flex justify-between text-xs text-app-subtext">
             <span>{wordCount} words · Ctrl+Enter to submit</span>
             <span>{text.length}/5000</span>
           </div>
 
-          {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
+          {error && <p className="mt-4 rounded-app-md bg-app-danger-soft p-3 text-sm text-app-danger">{error}</p>}
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
             <button
               disabled
               title="Coming soon"
-              className="cursor-not-allowed rounded-lg border border-dashed border-slate-300 px-4 py-2 text-sm text-slate-400"
+              className="cursor-not-allowed rounded-app-md border border-dashed border-app-border-strong px-4 py-2 text-sm text-app-subtext"
             >
               🎤 Voice answer (coming soon)
             </button>
 
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => goNext(false)}
                 disabled={saving}
-                className="rounded-lg border border-slate-300 px-5 py-2 font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
+                className="rounded-app-md border border-app-border-strong px-5 py-2 font-medium text-app-text hover:bg-app-hover disabled:opacity-50"
               >
                 {isLast ? "Skip & finish" : "Skip"}
               </button>
               <button
                 onClick={() => goNext(true)}
                 disabled={saving || !text.trim()}
-                className="rounded-lg bg-indigo-600 px-5 py-2 font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-app-md bg-app-primary px-5 py-2 font-semibold text-app-on-primary hover:bg-app-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? "Saving..." : isLast ? "Submit & finish" : "Submit & next"}
               </button>

@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AppHeader from "../components/AppHeader";
@@ -17,31 +18,43 @@ export default function Dashboard() {
   }, [token]);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-app-bg text-app-text">
       <AppHeader />
 
       <main className="mx-auto max-w-5xl px-4 py-10">
-        <h1 className="text-3xl font-bold text-slate-900">
+        <h1 className="text-3xl font-bold text-app-text">
           Hi {user.full_name.split(" ")[0]}, ready to practice?
         </h1>
-        <p className="mt-2 text-slate-500">
+
+        <p className="mt-2 text-app-subtext">
           Pick a subject, answer a few questions, and see how you did.
         </p>
 
         <Link
           to="/start"
-          className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 font-semibold text-white shadow transition hover:bg-indigo-700"
+          className="mt-6 inline-block rounded-app-lg bg-app-primary px-6 py-3 font-semibold text-app-on-primary shadow-app-sm transition-colors hover:bg-app-primary-hover"
         >
           Start new interview
         </Link>
 
-        <h2 className="mt-12 text-xl font-semibold text-slate-900">Your interviews</h2>
+        <h2 className="mt-12 text-xl font-semibold text-app-text">
+          Your interviews
+        </h2>
 
-        {error && <p className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        {!sessions && !error && <p className="mt-4 text-slate-400">Loading...</p>}
+        {error && (
+          <p className="mt-4 rounded-app-md bg-app-danger-soft p-3 text-sm text-app-danger">
+            {error}
+          </p>
+        )}
+
+        {!sessions && !error && (
+          <p className="mt-4 text-app-subtext">
+            Loading...
+          </p>
+        )}
 
         {sessions && sessions.length === 0 && (
-          <div className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-400">
+          <div className="mt-4 rounded-app-xl border border-dashed border-app-border-strong bg-app-surface p-10 text-center text-app-subtext">
             No interviews yet. Start your first one above.
           </div>
         )}
@@ -51,24 +64,35 @@ export default function Dashboard() {
             {sessions.map((s) => (
               <li
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-white p-4 shadow-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-app-lg border border-app-border bg-app-surface p-4 shadow-app-sm"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-900">{s.category_name}</span>
+                    <span className="font-semibold text-app-text">
+                      {s.category_name}
+                    </span>
+
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${difficultyStyle[s.difficulty]}`}
                     >
                       {s.difficulty}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-slate-500">
-                    {s.answered_count}/{s.num_questions} answered · {formatDate(s.started_at)}
+
+                  <p className="mt-1 text-sm text-app-subtext">
+                    {s.answered_count}/{s.num_questions} answered
+                    {" \u00B7 "}
+                    {formatDate(s.started_at)}
                   </p>
                 </div>
+
                 <Link
-                  to={s.status === "completed" ? `/sessions/${s.id}` : `/interview/${s.id}`}
-                  className="rounded-lg border border-slate-300 px-4 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  to={
+                    s.status === "completed"
+                      ? `/sessions/${s.id}`
+                      : `/interview/${s.id}`
+                  }
+                  className="rounded-app-md border border-app-border-strong px-4 py-1.5 text-sm font-medium text-app-text transition-colors hover:bg-app-hover"
                 >
                   {s.status === "completed" ? "View" : "Resume"}
                 </Link>

@@ -1,8 +1,8 @@
 export const difficultyStyle = {
-  easy: "bg-green-100 text-green-700",
-  medium: "bg-amber-100 text-amber-700",
-  hard: "bg-red-100 text-red-700",
-  mixed: "bg-indigo-100 text-indigo-700",
+  easy: "bg-app-success-soft text-app-success",
+  medium: "bg-app-warning-soft text-app-warning",
+  hard: "bg-app-danger-soft text-app-danger",
+  mixed: "bg-app-primary-soft text-app-primary-text",
 };
 
 export function formatTime(totalSeconds) {
