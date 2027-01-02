@@ -8,6 +8,38 @@ from app.evaluation.semantic_similarity import Similarity
 
 
 class EngineTests(unittest.TestCase):
+    def test_wrapping_does_not_establish_syntax_or_metadata(self):
+        rubric = next(q for q in QUESTIONS if any(c.name == "Function wrapping" for c in q.concepts))
+        answer = "A decorator wraps a function and returns a new function with additional behavior."
+        result = self.run_case(answer, rubric, .98)
+        self.assertEqual(result.coverage, .3)
+
+    def test_false_statement_cannot_support_related_concepts(self):
+        rubric = next(q for q in QUESTIONS if "UNION ALL" in q.text)
+        answer = "UNION ALL eliminates duplicates."
+        result = self.run_case(answer, rubric, .98)
+        self.assertEqual(result.coverage, 0)
+        self.assertIn("contradicted", [f.state for f in result.findings])
+
+    def test_correct_independent_claim_survives_a_mistake(self):
+        rubric = next(q for q in QUESTIONS if "UNION ALL" in q.text)
+        parts = ("UNION removes duplicates.", "UNION ALL eliminates duplicates.")
+        sim = Similarity(.8, parts, np.zeros((len(rubric.concepts), 2)))
+        with patch("app.evaluation.engine.compare", return_value=sim):
+            result = evaluate(rubric, " ".join(parts))
+        self.assertGreater(result.coverage, 0)
+        self.assertLess(result.coverage, 1)
+        self.assertEqual(result.findings[0].state, "covered")
+        self.assertEqual(result.findings[1].state, "contradicted")
+
+    def test_unrelated_negation_does_not_cancel_a_verified_fact(self):
+        rubric = next(q for q in QUESTIONS if any(c.name == "Iterator protocol" for c in q.concepts))
+        result = self.run_case("An iterator implements __next__ and raises StopIteration when no items remain.",
+                               rubric, .65)
+        self.assertEqual(result.findings[0].state, "covered")
+        wrong = self.run_case("An iterator implements __next__ and never raises StopIteration.", rubric)
+        self.assertNotEqual(wrong.findings[0].state, "covered")
+
     def run_case(self, text, rubric=QUESTIONS[0], score=.9):
         sim = Similarity(score, (text,), np.full((len(rubric.concepts), 1), score))
         with patch("app.evaluation.engine.compare", return_value=sim):

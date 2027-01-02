@@ -23,6 +23,22 @@ LIST_CUES = {
 # Topical overlap with the question alone is weak evidence. Require at
 # least one indication of the property being explained for these concepts.
 PROPERTY_CUES = {
+    "First-class functions and closures": r"first.class|closur|capture|remember|enclosing|pass\w* as arguments",
+    "@ syntax": r"@|above (?:a |the )?(?:def|function)|syntactic sugar",
+    "functools.wraps": r"functools|@wraps|docstring|metadata|original (?:function.s )?name",
+    "DROP removes the table": r"\bdrop\b",
+    "DELETE removes selected rows": r"\bdelete\b (?:is|removes|deletes|can|uses|allows|supports)",
+    "Auto-increment reset": r"increment|identity counter|sequence|resets?",
+    "Non-correlated subquery": r"non[- ]?correlated|independent|runs once\b(?! (?:for|per))",
+    "Subquery definition": r"nested|inside|within|enclosed|parenthes|inner query",
+    "Subquery versus join": r"\bjoins?\b",
+    "UNION removes duplicates": r"\bunion\b(?! all)",
+    "Performance": r"speed|fast|slow|perform|cost|work|sort|efficient|overhead",
+    "Rules for combining": r"columns|types|compatible|same order",
+    "Column names": r"names|first select|first query",
+    "HAVING filters groups": r"\bhaving\b",
+    "Order of execution": r"\bfrom\b.+\bwhere\b.+\bgroup by\b|execution order|logical order",
+    "Concise list creation": r"comprehension|single line|one line|concise|square brackets",
     "Generator expression": r"laz|yield|on demand|as needed|one at a time|iterator|defer",
     "Reference counting": r"zero|\b0\b|last reference|free[ds]?|reclaim|dealloc|release",
     "Inner join": r"\bmatch|satisf|equal|common|intersect|meet|correspond",
@@ -32,6 +48,40 @@ PROPERTY_CUES = {
     "DENSE_RANK window function": r"dense[ _-]?rank",
     "Handling duplicates": r"distinct|duplicat|ties|unique|repeated",
 }
+
+# Match relationships within a passage, after checking counterclaims.
+SUPPORT = {
+    "Example with lists": r"lists?.{0,80}(?:same|identical|equal).{0,70}==.{0,90}is returns false",
+    "Comparing with None": r"(?:correct|recommended|prefer\w*).{0,70}\bis none\b",
+    "Use cases": r"(?:decorators?|wrappers?).{0,45}(?:pass|forward)\w* arguments",
+    "Conditions and nesting": r"comprehension.{0,100}(?:optional condition|filter).{0,100}\bif\b",
+    "Iterator protocol": r"iterator.{0,90}__next__.{0,50}raises stopiteration",
+    "nonlocal keyword": r"(?:modify|change|assign to).{0,50}enclosing (?:scope|function).{0,30}nonlocal",
+    "raise": r"\braise (?:a |an )?exception.{0,50}raise keyword",
+    "Custom exceptions": r"custom exceptions? by (?:subclassing|inheriting from) exception",
+    "Static method": r"static method.{0,60}@staticmethod.{0,35}takes neither self nor cls",
+    "Durability": r"committed.{0,50}(?:permanent|persist|survive).{0,40}(?:crash|failure)",
+    "Transaction example": r"(?:bank|money) transfer.{0,60}debit.{0,30}credit.{0,40}(?:succeed|fail)",
+    "Disadvantages": r"index(?:es)?.{0,65}slow down (?:insert|update|delete).{0,50}(?:extra|additional) storage",
+    "Benefits": r"procedures?.{0,30}reuse.{0,50}(?:performance|security).{0,40}(?:less|reduced) network traffic",
+}
+
+
+ROUTINE_FACTS = (r"procedures?\b.{0,120}\bcall\b", r"function\b.{0,70}return.{0,80}\bselect\b",
+                 r"trigger\b.{0,60}(?:fires|runs) automatically")
+REVERSED_SALARY = re.compile(
+    r"\b(?:salary|salaries)\s*(?:greater than|above|>)\s*(?:the |overall |\(\s*select )*max")
+
+
+def _supports(pattern, passage):
+    # Scope negation to the matched claim. Other clauses can legitimately
+    # describe a limitation, a missing argument, or an exhausted iterator.
+    line = normalize(passage)
+    match = re.search(pattern, line)
+    if not match:
+        return False
+    claim = line[max(0, match.start()-12):match.end()].replace("not the same object", "")
+    return not re.search(r"\b(?:never|cannot|not|no)\b", claim)
 
 
 def _salary_evidence(name, text):
@@ -51,23 +101,39 @@ def _salary_evidence(name, text):
     }.get(name, False)
 
 
-def _finding(concept, similarities, passages, words, salary, text, threshold, list_question):
+def _finding(concept, similarities, passages, words, salary, text, threshold, cues,
+             decision, claims, blocked):
     # Reinforce only matches in the same passage as the semantic evidence.
     hits = [matches(row, concept) for row in words]
-    best = max(range(len(passages)), key=lambda i: float(similarities[i]) + .07 * bool(hits[i]))
+    cue = cues.get(concept.name)
+    eligible = [i for i, part in enumerate(passages) if part not in blocked
+                and (not cue or re.search(cue, normalize(part)))]
+    best = max(eligible or range(len(passages)), key=lambda i: float(similarities[i]) + .07 * bool(hits[i]))
     score = float(similarities[best])
     terms = hits[best]
     evidence = (passages[best],)
-    decision, claims = check_claims(concept.name, passages)
-    cue = LIST_CUES.get(concept.name) if list_question else None
-    if cue and not re.search(cue, normalize(text)):
-        state, evidence, reason = State.MISSING, (), "no_topic_evidence"
-    elif decision is not None:
+    pattern = SUPPORT.get(concept.name)
+    supporting = [i for i in eligible if pattern and _supports(pattern, passages[i])]
+    if decision is not None:
         state, evidence, reason = decision, claims, "claim_rule"
-    elif salary and concept.name == "Subquery with MAX" and re.search(
-        r"\b(?:salary|salaries)\s*(?:greater than|above|>)\s*(?:the |overall |\(\s*select )*max", normalize(text)
-    ):
+    elif salary and concept.name == "Subquery with MAX" and REVERSED_SALARY.search(normalize(text)):
         state, evidence, reason = State.CONTRADICTED, (text,), "reversed_comparison"
+    elif len(blocked) == len(passages):
+        state, evidence, reason = State.UNCERTAIN, (), "conflicting_evidence"
+    elif not eligible and not salary:
+        if concept.name in PROPERTY_CUES and score >= threshold:
+            state, evidence, reason = State.UNCERTAIN, (), "insufficient_property_evidence"
+        else:
+            state, evidence, reason = State.MISSING, (), "no_topic_evidence"
+    elif supporting:
+        best = max(supporting, key=lambda i: similarities[i])
+        score, terms = float(similarities[best]), hits[best]
+        state, evidence, reason = State.COVERED, (passages[best],), "property_rule"
+    elif concept.name == "Key differences" and all(
+        any(_supports(rule, passages[i]) for i in eligible) for rule in ROUTINE_FACTS
+    ):
+        evidence = tuple(passages[i] for i in eligible if any(_supports(rule, passages[i]) for rule in ROUTINE_FACTS))
+        state, reason = State.COVERED, "property_rule"
     elif salary and _salary_evidence(concept.name, text):
         state, evidence, reason = State.COVERED, (text,), "query_pattern"
     elif salary and re.search(r"\bselect\b", normalize(text)):
@@ -112,8 +178,21 @@ def assess(rubric, quality, sim, threshold):
     names = {c.name for c in rubric.concepts}
     salary = SALARY_METHODS <= names
     list_question = {"Mutability", "Dictionary keys", "Syntax"} <= names
-    findings = tuple(_finding(c, row, sim.passages, words, salary, quality.text, threshold, list_question)
-                     for c, row in zip(rubric.concepts, sim.matrix, strict=True))
+    decisions = [check_claims(c.name, sim.passages) for c in rubric.concepts]
+    # A false statement cannot serve as semantic evidence for adjacent concepts.
+    # Independent claims still get their own explicit rule checks.
+    blocked = {p for state, evidence in decisions if state in (State.CONTRADICTED, State.UNCERTAIN)
+               for p in evidence}
+    if salary:
+        blocked.update(p for p in sim.passages if REVERSED_SALARY.search(normalize(p)))
+    cues = PROPERTY_CUES
+    if list_question:
+        cues = cues | LIST_CUES
+    elif "Function wrapping" in names:
+        cues = cues | {"Use cases": r"logg|timing|cach|authenticat|authoriz|validat|profil|example|use[ds]? (?:for|to)"}
+    findings = tuple(_finding(c, row, sim.passages, words, salary, quality.text, threshold, cues,
+                              decision, claims, blocked)
+                     for c, row, (decision, claims) in zip(rubric.concepts, sim.matrix, decisions, strict=True))
     supported = any(f.matched_terms or f.reason in ("claim_rule", "query_pattern") for f in findings)
     topic = relevance(sim.reference, float(sim.matrix.max()), supported)
     if topic == "off_topic":
