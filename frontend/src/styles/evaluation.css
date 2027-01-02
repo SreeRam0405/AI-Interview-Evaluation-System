@@ -1,0 +1,84 @@
+.score-panel {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: clamp(18px, 3vw, 32px);
+  background: linear-gradient(115deg, var(--app-surface) 55%, var(--app-primary-soft));
+}
+.score-panel p, .answer-feedback {
+  font-size: .9rem;
+  line-height: 1.65;
+}
+.score-panel p, .concept-finding blockquote, .finding-muted {
+  color: var(--app-text-secondary);
+}
+.practice-mark {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -.055em;
+  color: var(--app-primary-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.practice-mark span {
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: var(--app-text-secondary);
+}
+.answer-feedback {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--app-border);
+  overflow-wrap: anywhere;
+}
+.answer-mark {
+  padding: 4px 11px;
+  border-radius: 9px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary-text);
+}
+.next-steps {
+  margin: 14px 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--app-surface-secondary);
+}
+.next-steps li { margin-top: 5px; }
+.score-panel summary, .answer-feedback summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--app-primary-text);
+  padding-block: 7px;
+}
+.concept-finding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--app-border);
+  padding-block: 13px;
+}
+.concept-finding span:last-of-type {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .81rem;
+  font-weight: 600;
+}
+.concept-finding blockquote {
+  flex-basis: 100%;
+  border-left: 2px solid var(--app-border-strong);
+  padding-left: 12px;
+  font-size: .84rem;
+}
+.finding-success { color: var(--app-success); }
+.finding-danger { color: var(--app-danger); }
+.finding-warning, .needs-review { color: var(--app-warning); }
+@media (max-width: 640px) {
+  .score-panel {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+  }
+}

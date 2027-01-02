@@ -1,3 +1,4 @@
+import { useEvaluation } from "../useEvaluation";
 import {
   Check,
   CircleCheck,
@@ -8,12 +9,15 @@ import {
 } from "lucide-react";
 import { Badge, Card, StatisticCard, Button } from "../components/ui";
 import SessionLoader from "../components/SessionLoader";
+import { AnswerFeedback, ScoreCard } from "../components/EvaluationReport";
 import { formatTime, formatDate, reviewStats } from "../utils";
 import "../styles/practice.css";
 
 function Review({ session }) {
   const { answers, category_name: name, difficulty, status } = session;
   const done = status === "completed";
+  const evaluation = useEvaluation(session.id, done);
+  const byAnswer = new Map(evaluation.report?.answers.map((result) => [result.answer_id, result]));
   const { answered, remaining, duration } = reviewStats(answers);
   const time = duration == null ? "—" : formatTime(duration);
   return (
@@ -48,6 +52,7 @@ function Review({ session }) {
           </Button>
         )}
       </header>
+      {done && <ScoreCard {...evaluation} />}
       <Card className="metrics">
         <StatisticCard label="Answered" icon={CircleCheck} value={answered} />
         <StatisticCard
@@ -60,8 +65,8 @@ function Review({ session }) {
       <div>
         <h2 className="section-title">Answer review</h2>
         <p className="text-sm text-app-subtext mt-1">
-          AI scores and feedback are unavailable. Times include only recorded
-          answers.
+          {done ? "Review each answer and its technical concepts." : "Finish the interview to see scores and feedback."}
+          {" "}Times include only recorded answers.
         </p>
       </div>
       <Card as="ol">
@@ -82,6 +87,7 @@ function Review({ session }) {
             <p className="text-app-subtext whitespace-pre-wrap leading-relaxed">
               {a.answer_text || (done ? "Skipped" : "Unanswered")}
             </p>
+            <AnswerFeedback result={byAnswer.get(a.id)} />
           </li>
         ))}
       </Card>
@@ -96,6 +102,6 @@ function Review({ session }) {
 }
 export default function SessionSummary() {
   return (
-    <SessionLoader>{(session) => <Review session={session} />}</SessionLoader>
+    <SessionLoader>{(session) => <Review key={session.id} session={session} />}</SessionLoader>
   );
 }

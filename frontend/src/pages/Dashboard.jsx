@@ -59,7 +59,12 @@ function SessionRow({ session }) {
       </div>
       <span className="status">
         {done ? <CheckCircle2 size={15} /> : <CircleDashed size={15} />}
-        {done ? "Completed" : "In progress"}
+        {done ? (
+          session.practice_score != null
+            ? <strong className="tabular-nums">{session.practice_score} / 100</strong>
+            : ({ queued: "Queued", running: "Evaluating", failed: "Retry available",
+                 not_requested: "Completed" }[session.evaluation_status] || "Completed")
+        ) : "In progress"}
       </span>
       <Button
         to={done ? "/sessions/" + id : "/interview/" + id}
