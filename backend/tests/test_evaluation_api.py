@@ -130,3 +130,40 @@ class ReportTests(unittest.TestCase):
         result = self.client.get(self.report).json()
         self.assertEqual(result["score"], 0)
         self.assertEqual([x["status"] for x in result["answers"]], ["skipped", "skipped"])
+
+    def test_expired_worker_cannot_overwrite_new_lease(self):
+        self.complete()
+
+        def slow(rubric, text):
+            with self.factory.begin() as db:
+                db.get(EvaluationJob, 1).lease_until = now() - timedelta(seconds=5)
+            self.assertIsNotNone(claim(self.factory))
+            return Evaluation(question_id=1, status="evaluated", relevance="relevant",
+                              coverage=1, flags=())
+
+        process_one(self.factory, slow)
+        result = self.client.get(self.report).json()
+        self.assertEqual(result["status"], "running")
+        self.assertIsNone(result["score"])
+        self.assertEqual(result["answers"], [])
+
+    def test_completion_snapshot_and_job_are_atomic(self):
+        from unittest.mock import patch
+
+        with patch("app.routes.sessions.enqueue", side_effect=RuntimeError("database interrupted")):
+            with self.assertRaises(RuntimeError):
+                self.client.post(self.path + "/complete")
+        with self.factory() as db:
+            self.assertIsNone(db.get(EvaluationJob, 1))
+            self.assertEqual(db.get(InterviewSession, 1).status, "in_progress")
+            self.assertTrue(db.get(Answer, 1).answer_text)
+        self.complete()
+
+    def test_drafts_and_history_hide_evidence(self):
+        self.assertNotIn("reference_answer", self.client.get(self.path).text)
+        self.assertEqual(self.client.get("/api/sessions").json()[0]["evaluation_status"], "not_requested")
+        self.assertEqual(self.client.put(self.path + "/answers/1", json={"answer_text": "   "}).status_code, 422)
+        self.complete()
+        self.assertEqual(self.client.get(self.report).json()["answers"], [])
+        self.assertIsNone(self.client.get("/api/sessions").json()[0]["practice_score"])
+        self.assertEqual(self.client.get("/api/sessions", headers=self.auth(2)).json(), [])
