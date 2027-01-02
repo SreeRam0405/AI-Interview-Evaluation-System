@@ -1,5 +1,6 @@
 from enum import Enum
 
+from .config import COVERAGE_THRESHOLD
 from .rubric import Rubric, groups
 
 
@@ -14,7 +15,7 @@ class State(str, Enum):
 CREDIT = {State.COVERED: 1.0, State.PARTIAL: 0.5}
 
 
-def semantic_state(similarity, threshold=0.68):
+def semantic_state(similarity, threshold=COVERAGE_THRESHOLD):
     """Provisional evidence bands. Similarity is not a correctness probability."""
     if similarity >= threshold:
         return State.COVERED

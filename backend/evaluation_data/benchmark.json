@@ -1,0 +1,126 @@
+{
+  "source": "synthetic single-concept probes, no human grades",
+  "scope": "Regression only. Rules were revised after inspecting first-run holdout errors.",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "development_f1": {
+    "semantic": {
+      "0.46": 0.6591,
+      "0.5": 0.6588,
+      "0.54": 0.6721,
+      "0.58": 0.6667,
+      "0.62": 0.6696,
+      "0.65": 0.6727,
+      "0.68": 0.6238,
+      "0.71": 0.6054,
+      "0.74": 0.593,
+      "0.78": 0.5235,
+      "0.82": 0.4444
+    },
+    "hybrid": {
+      "0.46": 0.7882,
+      "0.5": 0.7861,
+      "0.54": 0.78,
+      "0.58": 0.7716,
+      "0.62": 0.7812,
+      "0.65": 0.7914,
+      "0.68": 0.7912,
+      "0.71": 0.8092,
+      "0.74": 0.7738,
+      "0.78": 0.7179,
+      "0.82": 0.6667
+    }
+  },
+  "thresholds": {
+    "semantic": 0.65,
+    "hybrid": 0.71
+  },
+  "development": {
+    "keyword": {
+      "tp": 74,
+      "fp": 54,
+      "fn": 22,
+      "tn": 90,
+      "precision": 0.5781,
+      "recall": 0.7708,
+      "f1": 0.6607,
+      "false_positive_rate": 0.375,
+      "false_negative_rate": 0.2292
+    },
+    "semantic": {
+      "tp": 74,
+      "fp": 50,
+      "fn": 22,
+      "tn": 94,
+      "precision": 0.5968,
+      "recall": 0.7708,
+      "f1": 0.6727,
+      "false_positive_rate": 0.3472,
+      "false_negative_rate": 0.2292
+    },
+    "hybrid": {
+      "tp": 70,
+      "fp": 7,
+      "fn": 26,
+      "tn": 137,
+      "precision": 0.9091,
+      "recall": 0.7292,
+      "f1": 0.8092,
+      "false_positive_rate": 0.0486,
+      "false_negative_rate": 0.2708
+    }
+  },
+  "holdout": {
+    "keyword": {
+      "tp": 26,
+      "fp": 23,
+      "fn": 6,
+      "tn": 25,
+      "precision": 0.5306,
+      "recall": 0.8125,
+      "f1": 0.642,
+      "false_positive_rate": 0.4792,
+      "false_negative_rate": 0.1875
+    },
+    "semantic": {
+      "tp": 24,
+      "fp": 13,
+      "fn": 8,
+      "tn": 35,
+      "precision": 0.6486,
+      "recall": 0.75,
+      "f1": 0.6957,
+      "false_positive_rate": 0.2708,
+      "false_negative_rate": 0.25
+    },
+    "hybrid": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 7,
+      "tn": 48,
+      "precision": 1.0,
+      "recall": 0.7812,
+      "f1": 0.8772,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.2188
+    }
+  },
+  "holdout_errors": [
+    "python/4/paraphrase_b",
+    "python/8/paraphrase_b",
+    "python/12/paraphrase_a",
+    "python/12/paraphrase_b",
+    "python/16/paraphrase_b",
+    "python/16/short",
+    "dbms-sql/4/paraphrase_b"
+  ],
+  "contradictions_flagged": {
+    "development": 12,
+    "holdout": 7
+  },
+  "load_seconds": 42.55,
+  "warm_cpu_seconds": 2.406,
+  "warm_n": 32,
+  "warm_median_ms": 58.62,
+  "warm_p95_ms": 83.23,
+  "peak_process_mib": 349.4
+}

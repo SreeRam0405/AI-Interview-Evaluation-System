@@ -15,3 +15,6 @@ class ModelConfig:
 
 
 MODEL = ModelConfig()
+
+# Selected on synthetic development questions. Revalidate on instructor labels.
+COVERAGE_THRESHOLD = 0.71

@@ -28,6 +28,21 @@ CLAIMS = (
           r"(?:checks?|compares?) (?:object )?identity"),
     Claim("Identity operator", r"is(?: operator)?", r"(?:checks?|compares?) (?:object )?identity",
           r"(?:checks?|compares?) (?:values?|equality)"),
+    Claim("Generator expression", r"generator expressions?",
+          r"(?:lazily (?:produce|yield)s?|(?:produce|yield)s? \w+ (?:lazily|on demand))",
+          r"(?:(?:always )?(?:allocate|build|store|compute)s? (?:all|every) \w+ (?:immediately|at once|up front)|returns? a (?:list|dictionary) by default)"),
+    Claim("try and except", r"except(?: clause| block)?",
+          r"(?:catches|handles) (?:matching |specific )?(?:exceptions?|errors?)",
+          r"(?:never (?:runs|executes|catches) (?:when (?:a |the )?)?matching exceptions?|always runs even without an exception)"),
+    Claim("Static method", r"static methods?",
+          r"(?:take|receive)s? no implicit (?:first )?argument",
+          r"(?:always |automatically )?(?:take|receive)s? (?:self|cls) as (?:their|an?|the|its) (?:first )?implicit argument"),
+    Claim("Shallow copy", r"shallow cop(?:y|ies)",
+          r"(?:shares?|reuses?) (?:the )?(?:nested|inner) objects",
+          r"(?:always )?(?:clones?|copies?) (?:all|every) (?:nested|inner) objects? recursively"),
+    Claim("Evaluated once at definition", r"default (?:argument|value|list)s?",
+          r"(?:are|is) (?:created|evaluated) once (?:at|when)",
+          r"(?:are|is) (?:recreated|evaluated|created) (?:on|for) (?:each|every) call"),
     Claim("*args", r"\*args", r"(?:collects?|takes?) positional", r"(?:collects?|takes?) keyword"),
     Claim("**kwargs", r"\*\*kwargs", r"(?:collects?|takes?) keyword", r"(?:collects?|takes?) positional"),
     Claim("Primary key uniqueness", r"primary keys?",
@@ -47,6 +62,21 @@ CLAIMS = (
           r"(?:removes|deletes) (?:the )?table (?:itself|structure)"),
     Claim("Atomicity", "atomicity", r"(?:means|is) all or nothing",
           r"(?:allows|permits) partial (?:commits|updates)"),
+    Claim("Inner join", r"inner joins?",
+          r"returns? (?:only )?(?:the )?matching (?:rows?|records?|pairs?)",
+          r"(?:always )?(?:returns?|includes?|keeps?) (?:all |every |the )?unmatched (?:rows?|records?)"),
+    Claim("First normal form", r"(?:first normal form|1nf)",
+          r"(?:requires?|ensures?) atomic (?:values|attributes)",
+          r"(?:requires?|allows?|permits?) repeating groups"),
+    Claim("Correlated subquery", r"correlated subquer(?:y|ies)",
+          r"(?:depends? on|references?) (?:the |its |an )?outer query",
+          r"(?:never references?|is independent of|does not reference) (?:the |its |an )?outer query"),
+    Claim("Trigger", r"(?:database |sql )?triggers?",
+          r"(?:fire|run)s? automatically (?:on|before|after)",
+          r"(?:never (?:fire|run)s? automatically|must (?:always )?be (?:called|invoked) manually)"),
+    Claim("Reference counting", r"(?:reference count|refcount) (?:reaches|hits|drops to) (?:zero|0),?",
+          r"(?:(?:the |an )?object is (?:usually )?(?:freed|deallocated|released))",
+          r"(?:(?:the |an )?object (?:must |will )?(?:remain|stay)s? alive forever)"),
     Claim("MySQL default", r"(?:mysql|innodb)(?:'s)? default isolation(?: level)?",
           r"is repeatable read", r"is (?:read committed|read uncommitted|serializable)"),
 )
@@ -61,7 +91,8 @@ def check_claims(name: str, passages: tuple[str, ...]):
     for original in passages:
         line = normalize(original).replace("\x60", "")
         for rule in rules:
-            subject = r"(?<![\w*])" + rule.subject + r"\s+"
+            # "non-correlated" and "non correlated" refer to the opposite subject.
+            subject = r"(?<![\w*])(?<!non[- ‐‑])" + rule.subject + r"\s+"
             for pattern, hits in ((rule.supports, positive), (rule.opposes, negative)):
                 if re.search(subject + "(?:" + pattern + r")\b", line):
                     hits.add(rule.subject)

@@ -1,0 +1,326 @@
+{
+  "python": [
+    {
+      "concept": "Mutability",
+      "paraphrase_a": "You can edit a list after building it, while the items in a tuple stay fixed.",
+      "paraphrase_b": "Lists can be changed but tuples cannot be changed.",
+      "partial_a": "A list allows additions and deletions.",
+      "partial_b": "A tuple has fixed positions.",
+      "incorrect": "Tuples can be modified and lists cannot be modified.",
+      "contradiction": "Lists are immutable. Tuples are mutable.",
+      "short": "Lists are mutable. Tuples are immutable."
+    },
+    {
+      "concept": "Function wrapping",
+      "paraphrase_a": "A decorator accepts a callable and returns an enhanced one, such as a function that logs every invocation before calling the original.",
+      "paraphrase_b": "You can put an extra layer around a function to change how it behaves without touching its source.",
+      "partial_a": "A decorator takes a function.",
+      "partial_b": "Decorators can be used for logging.",
+      "incorrect": "A decorator is a command to display colored terminal output.",
+      "contradiction": "A decorator cannot accept a function or change its behavior.",
+      "short": "It wraps a function to extend its behavior."
+    },
+    {
+      "concept": "Dynamic typing",
+      "paraphrase_a": "Python determines types at runtime, and a name can be bound to values of different types over time.",
+      "paraphrase_b": "I can bind x to an integer then a string without declaring its type in advance.",
+      "partial_a": "Names can be reassigned.",
+      "partial_b": "We can use a string without a declaration.",
+      "incorrect": "Every Python variable must be declared as an integer.",
+      "contradiction": "Python is never dynamically typed and runtime values have no type.",
+      "short": "Types are determined at runtime."
+    },
+    {
+      "concept": "Identity operator",
+      "paraphrase_a": "The is operator tests if two names point to the very same object in memory.",
+      "paraphrase_b": "Two lists with matching contents can fail the is test because they are separate objects.",
+      "partial_a": "There is an is operator.",
+      "partial_b": "Two lists might look identical.",
+      "incorrect": "is compares values only.",
+      "contradiction": "is checks equality and == checks identity.",
+      "short": "is checks object identity."
+    },
+    {
+      "concept": "*args",
+      "paraphrase_a": "A function can take any number of positional arguments with *args, which packages them as a tuple.",
+      "paraphrase_b": "Additional unnamed inputs arrive together in a tuple through the starred parameter.",
+      "partial_a": "It takes several arguments.",
+      "partial_b": "You can use a star in a signature.",
+      "incorrect": "*args collects keyword arguments into a dictionary.",
+      "contradiction": "*args takes keyword arguments and **kwargs takes positional arguments.",
+      "short": "*args collects positional arguments."
+    },
+    {
+      "concept": "Average O(1) operations",
+      "paraphrase_a": "Looking up a dictionary key usually takes constant time thanks to hashing.",
+      "paraphrase_b": "Insert, fetch and delete all average O(1), although collisions can hurt the worst case.",
+      "partial_a": "Dictionaries are fast.",
+      "partial_b": "Access uses the key.",
+      "incorrect": "Dictionary lookup sorts every key before searching.",
+      "contradiction": "Hash table lookup is never constant time on average.",
+      "short": "Average lookup is O(1)."
+    },
+    {
+      "concept": "Shallow copy",
+      "paraphrase_a": "A shallow copy makes a new outer container but keeps references to its inner objects.",
+      "paraphrase_b": "Copying just the top layer means both versions still point to the same nested lists.",
+      "partial_a": "It creates a copy.",
+      "partial_b": "Shallow copying is quick.",
+      "incorrect": "A shallow copy is an alias without any new container.",
+      "contradiction": "A shallow copy always clones every nested object recursively.",
+      "short": "A shallow copy shares nested objects."
+    },
+    {
+      "concept": "Generator expression",
+      "paraphrase_a": "A generator expression produces values on demand instead of materializing the whole list.",
+      "paraphrase_b": "With parentheses around the comprehension the result is a lazy iterator, so each value is computed only as requested.",
+      "partial_a": "It uses parentheses.",
+      "partial_b": "The expression can be iterated.",
+      "incorrect": "A generator expression returns a dictionary by default.",
+      "contradiction": "Generator expressions always allocate all results immediately.",
+      "short": "Generator expressions yield values lazily."
+    },
+    {
+      "concept": "Generator and yield",
+      "paraphrase_a": "Calling a generator function gives an iterator. Each yield gives back a value and suspends execution until the next request.",
+      "paraphrase_b": "The function remembers where it paused so the next call continues after yield.",
+      "partial_a": "The function uses yield.",
+      "partial_b": "It can be called.",
+      "incorrect": "yield installs a new module.",
+      "contradiction": "yield never pauses execution and permanently terminates the function.",
+      "short": "yield pauses a generator and returns a value."
+    },
+    {
+      "concept": "LEGB order",
+      "paraphrase_a": "Python resolves unqualified names in the local scope, then enclosing functions, module globals and finally built-ins.",
+      "paraphrase_b": "It tries locals first, then outer functions, then the current module and then builtins.",
+      "partial_a": "Python looks for a name locally.",
+      "partial_b": "There are global and local scopes.",
+      "incorrect": "Names are resolved alphabetically.",
+      "contradiction": "Python always looks in builtins before checking the local scope.",
+      "short": "LEGB means local, enclosing, global, built-in."
+    },
+    {
+      "concept": "Evaluated once at definition",
+      "paraphrase_a": "The default list is constructed once when the function is defined and reused across calls.",
+      "paraphrase_b": "Python evaluates the default at definition time, so later calls can see old mutations.",
+      "partial_a": "A list is mutable.",
+      "partial_b": "There is a default value.",
+      "incorrect": "The list is stored as a string in the source file.",
+      "contradiction": "The default list is never reused because Python creates a fresh list on every call.",
+      "short": "Default arguments are evaluated once at definition."
+    },
+    {
+      "concept": "try and except",
+      "paraphrase_a": "Put risky operations inside try and handle matching exceptions in an except clause.",
+      "paraphrase_b": "When code in a try block raises an error, the matching except handler runs.",
+      "partial_a": "The try block contains code.",
+      "partial_b": "An exception can occur.",
+      "incorrect": "except is a loop that checks all variables.",
+      "contradiction": "An except block never runs when the matching exception is raised in try.",
+      "short": "try runs code and except handles errors."
+    },
+    {
+      "concept": "Encapsulation",
+      "paraphrase_a": "Classes combine state and related methods and expose controlled operations on the data.",
+      "paraphrase_b": "Encapsulation hides implementation details by bundling data with the functions that operate on it.",
+      "partial_a": "Classes have attributes.",
+      "partial_b": "A class can define methods.",
+      "incorrect": "Encapsulation lets one class inherit all methods of another.",
+      "contradiction": "Encapsulation never groups data with behavior.",
+      "short": "Encapsulation bundles data and methods."
+    },
+    {
+      "concept": "Static method",
+      "paraphrase_a": "A static method takes no implicit self or cls argument and is a utility grouped with a class.",
+      "paraphrase_b": "Using @staticmethod lets a function live inside a class without receiving either the class or instance automatically.",
+      "partial_a": "It is a method.",
+      "partial_b": "The decorator is @staticmethod.",
+      "incorrect": "A static method is a property in the instance dictionary.",
+      "contradiction": "Static methods always receive self as their first implicit argument.",
+      "short": "A static method gets no implicit instance or class."
+    },
+    {
+      "concept": "GIL definition",
+      "paraphrase_a": "The GIL in traditional CPython permits only one thread to execute Python bytecode at once within an interpreter.",
+      "paraphrase_b": "In a GIL-enabled interpreter, a lock serializes bytecode execution across threads.",
+      "partial_a": "It is a lock.",
+      "partial_b": "CPython has threads.",
+      "incorrect": "GIL is a package installer.",
+      "contradiction": "The GIL always lets all threads execute Python bytecode simultaneously.",
+      "short": "The GIL restricts bytecode execution to one thread at a time."
+    },
+    {
+      "concept": "Reference counting",
+      "paraphrase_a": "CPython tracks how many references an object has and normally frees it when that count reaches zero.",
+      "paraphrase_b": "Removing the last reference usually releases the object immediately in CPython.",
+      "partial_a": "Objects have references.",
+      "partial_b": "Memory is reclaimed.",
+      "incorrect": "Reference counting measures the length of a variable name.",
+      "contradiction": "When its reference count reaches zero an object must remain alive forever.",
+      "short": "CPython frees objects whose reference count drops to zero."
+    }
+  ],
+  "dbms-sql": [
+    {
+      "concept": "Primary key uniqueness",
+      "paraphrase_a": "A primary key uniquely identifies every row in its table and cannot contain NULL.",
+      "paraphrase_b": "Two records cannot have identical primary key values, and the key must always be present.",
+      "partial_a": "It is a key column.",
+      "partial_b": "A table can have one primary key.",
+      "incorrect": "Primary keys allow duplicates.",
+      "contradiction": "A primary key can be null.",
+      "short": "A primary key is unique and non-null."
+    },
+    {
+      "concept": "TRUNCATE removes all rows",
+      "paraphrase_a": "TRUNCATE removes all rows in the table but leaves its definition available for reuse.",
+      "paraphrase_b": "Truncating empties a table completely without dropping the table itself.",
+      "partial_a": "It changes a table.",
+      "partial_b": "TRUNCATE is a SQL command.",
+      "incorrect": "TRUNCATE removes the table itself.",
+      "contradiction": "TRUNCATE deletes the table structure and leaves its rows.",
+      "short": "TRUNCATE deletes all rows."
+    },
+    {
+      "concept": "Tables and relationships",
+      "paraphrase_a": "An RDBMS organizes records in tables linked using keys.",
+      "paraphrase_b": "A relational database connects rows in different tables through matching key values.",
+      "partial_a": "There are rows.",
+      "partial_b": "The data is stored.",
+      "incorrect": "An RDBMS consists only of independent text files.",
+      "contradiction": "Relational databases never use related tables.",
+      "short": "An RDBMS uses related tables."
+    },
+    {
+      "concept": "DDL",
+      "paraphrase_a": "Data definition language changes database structure with commands like CREATE, ALTER and DROP.",
+      "paraphrase_b": "CREATE TABLE and ALTER TABLE belong to DDL because they define the schema.",
+      "partial_a": "DDL is one category.",
+      "partial_b": "Tables have columns.",
+      "incorrect": "DDL is for granting users access.",
+      "contradiction": "DDL cannot create or alter database structures.",
+      "short": "DDL defines database objects."
+    },
+    {
+      "concept": "Candidate key",
+      "paraphrase_a": "A candidate key is a minimal set of fields that uniquely identifies a row.",
+      "paraphrase_b": "If no column can be removed from a unique row identifier without losing uniqueness, it is a candidate key.",
+      "partial_a": "Columns form keys.",
+      "partial_b": "It identifies a row.",
+      "incorrect": "Candidate keys are all the nullable attributes in a row.",
+      "contradiction": "A candidate key never uniquely identifies records.",
+      "short": "A candidate key is a minimal superkey."
+    },
+    {
+      "concept": "First normal form",
+      "paraphrase_a": "First normal form requires a single atomic value in each cell and no repeating groups.",
+      "paraphrase_b": "In 1NF you separate lists of values so that each column of each row stores one indivisible item.",
+      "partial_a": "It is the first stage.",
+      "partial_b": "It involves columns.",
+      "incorrect": "First normal form means adding a foreign key to every column.",
+      "contradiction": "First normal form requires repeating groups in every row.",
+      "short": "1NF requires atomic column values."
+    },
+    {
+      "concept": "Atomicity",
+      "paraphrase_a": "Atomicity means all or nothing for the transaction, so failure of one step cancels all of it.",
+      "paraphrase_b": "If one part of a bank transfer fails neither the debit nor credit is committed.",
+      "partial_a": "This is a property of a transaction.",
+      "partial_b": "There may be a failure.",
+      "incorrect": "Atomicity allows partial commits.",
+      "contradiction": "Atomicity permits partial updates even on failure.",
+      "short": "Atomicity means all or nothing."
+    },
+    {
+      "concept": "Inner join",
+      "paraphrase_a": "An inner join returns rows with matching values on both sides of the join condition.",
+      "paraphrase_b": "Only pairs satisfying the join predicate appear in an inner join result.",
+      "partial_a": "It combines tables.",
+      "partial_b": "There is a condition.",
+      "incorrect": "An inner join is used for sorting rows.",
+      "contradiction": "An inner join always returns every unmatched record from both tables.",
+      "short": "Inner joins return matching rows only."
+    },
+    {
+      "concept": "WHERE filters rows",
+      "paraphrase_a": "WHERE filters individual rows before groups are formed.",
+      "paraphrase_b": "The WHERE clause tests input records before the aggregate functions are applied.",
+      "partial_a": "It is a clause.",
+      "partial_b": "Filtering happens in SQL.",
+      "incorrect": "WHERE filters groups after aggregation.",
+      "contradiction": "The WHERE clause filters aggregated groups.",
+      "short": "WHERE filters rows before grouping."
+    },
+    {
+      "concept": "Speeds up retrieval",
+      "paraphrase_a": "An index speeds up retrieval by letting the engine locate values without scanning the entire table.",
+      "paraphrase_b": "A lookup structure can reduce the number of rows read when searching a selective column.",
+      "partial_a": "An index uses storage.",
+      "partial_b": "It affects performance.",
+      "incorrect": "Indexes are used only for authenticating users.",
+      "contradiction": "An index never helps locate matching rows faster.",
+      "short": "Indexes can accelerate data lookups."
+    },
+    {
+      "concept": "Correlated subquery",
+      "paraphrase_a": "A correlated subquery uses a value from its outer query and logically depends on the current outer row.",
+      "paraphrase_b": "The inner query refers to a column of the surrounding SELECT, so its answer depends on that row.",
+      "partial_a": "There is a nested query.",
+      "partial_b": "The statement uses SELECT.",
+      "incorrect": "Correlated subqueries create a persistent table.",
+      "contradiction": "A correlated subquery never references its outer query.",
+      "short": "A correlated subquery depends on the outer row."
+    },
+    {
+      "concept": "Subquery with MAX",
+      "paraphrase_a": "Take the maximum salary among employees earning less than the global maximum salary.",
+      "paraphrase_b": "Filter salaries strictly below the largest value using a nested MAX query, then take MAX again.",
+      "partial_a": "Use a subquery.",
+      "partial_b": "Find the maximum first.",
+      "incorrect": "The sum of all salaries gives the second largest.",
+      "contradiction": "Use MAX over salaries greater than the maximum.",
+      "short": "SELECT MAX(salary) FROM employee WHERE salary < (SELECT MAX(salary) FROM employee)"
+    },
+    {
+      "concept": "UNION ALL keeps duplicates",
+      "paraphrase_a": "UNION ALL keeps duplicates from both SELECT statements.",
+      "paraphrase_b": "Concatenating the results with UNION ALL preserves repeated rows rather than deduplicating them.",
+      "partial_a": "It combines results.",
+      "partial_b": "There can be two queries.",
+      "incorrect": "UNION ALL removes duplicates.",
+      "contradiction": "UNION ALL discards duplicate rows.",
+      "short": "UNION ALL retains duplicates."
+    },
+    {
+      "concept": "Virtual table",
+      "paraphrase_a": "An ordinary SQL view is a virtual table defined by a SELECT query.",
+      "paraphrase_b": "A saved query can expose its result like a table without making a separate permanent copy of the rows.",
+      "partial_a": "It has columns.",
+      "partial_b": "You can use a view.",
+      "incorrect": "A view is a password for the database.",
+      "contradiction": "SQL views cannot be defined from queries.",
+      "short": "A view is a virtual table."
+    },
+    {
+      "concept": "Trigger",
+      "paraphrase_a": "A trigger executes automatically when an event such as an insert occurs on a table.",
+      "paraphrase_b": "A database can react to changes by firing a trigger before or after an update.",
+      "partial_a": "A trigger contains statements.",
+      "partial_b": "An insert is an event.",
+      "incorrect": "A trigger is a table backup.",
+      "contradiction": "Triggers never fire automatically and must always be called directly.",
+      "short": "A trigger fires automatically on an event."
+    },
+    {
+      "concept": "MySQL default",
+      "paraphrase_a": "InnoDB default isolation level is repeatable read in a standard MySQL installation.",
+      "paraphrase_b": "Unless changed, MySQL InnoDB transactions use REPEATABLE READ isolation.",
+      "partial_a": "MySQL supports transactions.",
+      "partial_b": "There are different isolation levels.",
+      "incorrect": "MySQL default isolation is read committed.",
+      "contradiction": "InnoDB default isolation level is serializable.",
+      "short": "MySQL default isolation is repeatable read."
+    }
+  ]
+}

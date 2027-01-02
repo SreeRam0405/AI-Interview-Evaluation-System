@@ -3,6 +3,7 @@ import re
 
 from .answer_validator import relevance, validate
 from .concept_evaluator import State, coverage, semantic_state
+from .config import COVERAGE_THRESHOLD
 from .contradiction_detector import check_claims
 from .keyword_matcher import matches
 from .preprocessing import normalize, tokens
@@ -17,6 +18,19 @@ LIST_CUES = {
     "Performance and memory": r"memor|speed|fast|slow|efficient|space|overhead|perform|storage",
     "Dictionary keys": r"dict|key|hash|set element",
     "Use cases": r"use |using |choose|prefer|suitable|example|coordinates|records|ideal for",
+}
+
+# Topical overlap with the question alone is weak evidence. Require at
+# least one indication of the property being explained for these concepts.
+PROPERTY_CUES = {
+    "Generator expression": r"laz|yield|on demand|as needed|one at a time|iterator|defer",
+    "Reference counting": r"zero|\b0\b|last reference|free[ds]?|reclaim|dealloc|release",
+    "Inner join": r"\bmatch|satisf|equal|common|intersect|meet|correspond",
+    "Identity operator": r"identity|same object|identical|memory|separate objects|id\(",
+    "Subquery with MAX": r"\b(?:max|maximum|largest|highest)\b.*(?:less than|below|smaller than|<)|(?:less than|below|smaller than|<).*\b(?:max|maximum|largest|highest)\b",
+    "ORDER BY with LIMIT and OFFSET": r"offset|skip|limit 1,\s*1",
+    "DENSE_RANK window function": r"dense[ _-]?rank",
+    "Handling duplicates": r"distinct|duplicat|ties|unique|repeated",
 }
 
 
@@ -50,16 +64,27 @@ def _finding(concept, similarities, passages, words, salary, text, threshold, li
         state, evidence, reason = State.MISSING, (), "no_topic_evidence"
     elif decision is not None:
         state, evidence, reason = decision, claims, "claim_rule"
+    elif salary and concept.name == "Subquery with MAX" and re.search(
+        r"\b(?:salary|salaries)\s*(?:greater than|above|>)\s*(?:the |overall |\(\s*select )*max", normalize(text)
+    ):
+        state, evidence, reason = State.CONTRADICTED, (text,), "reversed_comparison"
     elif salary and _salary_evidence(concept.name, text):
         state, evidence, reason = State.COVERED, (text,), "query_pattern"
+    elif salary and re.search(r"\bselect\b", normalize(text)):
+        state, evidence, reason = State.UNCERTAIN, (), "unverified_query"
     else:
         state = semantic_state(score + .07 * bool(terms), threshold)
         reason = "semantic_and_terms" if terms else "semantic"
+        cue = PROPERTY_CUES.get(concept.name)
+        if state == State.COVERED and cue and not re.search(cue, normalize(passages[best])):
+            state, reason = State.UNCERTAIN, "insufficient_property_evidence"
+        if state == State.COVERED and not terms and score < .60:
+            state, reason = State.UNCERTAIN, "weak_semantic_evidence"
         if not terms and state == State.PARTIAL:
             state = State.UNCERTAIN
         negative = {"never", "cannot", "not", "no"}
         if state in (State.COVERED, State.PARTIAL) and (
-            bool(negative.intersection(words[best])) != bool(negative.intersection(tokens(concept.description)))
+            negative.intersection(words[best]) and not negative.intersection(tokens(concept.description))
         ):
             state, reason = State.UNCERTAIN, "possible_negation"
         if state == State.MISSING:
@@ -70,14 +95,19 @@ def _finding(concept, similarities, passages, words, salary, text, threshold, li
                    if salary and concept.name in SALARY_METHODS else None)
 
 
-def evaluate(rubric: Rubric, answer: str | None, *, threshold: float = .68) -> Evaluation:
+def evaluate(rubric: Rubric, answer: str | None, *, threshold: float = COVERAGE_THRESHOLD) -> Evaluation:
     """Assess one immutable rubric. Never use duration, user identity or input mode."""
     quality = validate(answer, rubric)
     if not quality.text:
         status = "skipped" if "skipped" in quality.flags else "insufficient"
-        return Evaluation(question_id=rubric.id, status=status, flags=quality.flags,
+        return Evaluation(question_id=rubric.id, status=status, flags=quality.flags, coverage_threshold=threshold,
                           relevance="unavailable")
     sim = compare(quality.text, rubric.reference_answer, tuple(c.description for c in rubric.concepts))
+    return assess(rubric, quality, sim, threshold)
+
+
+def assess(rubric, quality, sim, threshold):
+    """Reuse the same embeddings for threshold comparisons during calibration."""
     words = [tokens(part) for part in sim.passages]
     names = {c.name for c in rubric.concepts}
     salary = SALARY_METHODS <= names
@@ -87,8 +117,8 @@ def evaluate(rubric: Rubric, answer: str | None, *, threshold: float = .68) -> E
     supported = any(f.matched_terms or f.reason in ("claim_rule", "query_pattern") for f in findings)
     topic = relevance(sim.reference, float(sim.matrix.max()), supported)
     if topic == "off_topic":
-        return Evaluation(question_id=rubric.id, status="off_topic", relevance=topic,
+        return Evaluation(question_id=rubric.id, status="off_topic", relevance=topic, coverage_threshold=threshold,
                           reference_similarity=sim.reference, flags=quality.flags, coverage=0)
-    return Evaluation(question_id=rubric.id, status="evaluated", relevance=topic,
+    return Evaluation(question_id=rubric.id, status="evaluated", relevance=topic, coverage_threshold=threshold,
                       reference_similarity=sim.reference, flags=quality.flags, findings=findings,
                       coverage=coverage(rubric, {f.concept: f.state for f in findings}))

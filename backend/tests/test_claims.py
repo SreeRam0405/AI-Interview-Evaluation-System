@@ -26,6 +26,27 @@ class ClaimTests(unittest.TestCase):
         text = ("A primary key cannot be NULL.", "Primary keys can be null.")
         self.assertEqual(check_claims("Primary key uniqueness", text), (State.UNCERTAIN, text))
 
+    def test_contradictions_across_subjects(self):
+        cases = {
+            "Generator expression": "Generator expressions store all values up front.",
+            "Static method": "A static method automatically receives cls as an implicit argument.",
+            "Inner join": "Inner joins include all unmatched rows.",
+            "Evaluated once at definition": "Default arguments are evaluated for each call.",
+            "First normal form": "1NF permits repeating groups.",
+            "Correlated subquery": "A correlated subquery is independent of the outer query.",
+            "Trigger": "Database triggers must be invoked manually.",
+        }
+        for name, sentence in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(check_claims(name, (sentence,)), (State.CONTRADICTED, (sentence,)))
+        pair = ("Inner joins return matching records.", "An inner join includes unmatched records.")
+        self.assertEqual(check_claims("Inner join", pair), (State.UNCERTAIN, pair))
+
+    def test_qualified_subject(self):
+        for prefix in ("non-", "non ", "non", "non‑"):
+            text = f"A {prefix}correlated subquery is independent of the outer query."
+            self.assertEqual(check_claims("Correlated subquery", (text,)), (None, ()))
+
     def test_rules_match_real_criteria(self):
         names = {c.name for q in QUESTIONS for c in q.concepts}
         self.assertTrue(all(rule.concept in names for rule in CLAIMS))

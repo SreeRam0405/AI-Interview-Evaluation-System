@@ -38,3 +38,19 @@ class EngineTests(unittest.TestCase):
         for sql in ("SELECT MAX(salary) FROM employee WHERE salary < (SELECT MAX(salary) FROM employee)",
                     "SELECT DISTINCT salary FROM employee ORDER BY salary DESC LIMIT 1 OFFSET 1"):
             self.assertEqual(self.run_case(sql, q, .25).coverage, 1)
+
+    def test_unverified_sql_is_not_rescued_by_similarity(self):
+        q = next(q for q in QUESTIONS if "second highest" in q.text)
+        for sql in ("SELECT SUM(salary) FROM employees", "SELECT MAX(salary) FROM employees",
+                    "SELECT salary FROM employees ORDER BY salary DESC LIMIT 1"):
+            self.assertEqual(self.run_case(sql, q).coverage, 0, sql)
+        reversed_sql = "SELECT MAX(salary) FROM e WHERE salary > (SELECT MAX(salary) FROM e)"
+        findings = self.run_case(reversed_sql, q).findings
+        self.assertEqual(next(f for f in findings if f.concept == "Subquery with MAX").state,
+                         "contradicted")
+
+    def test_similar_vocabulary_alone_is_insufficient(self):
+        name = "Generator expression"
+        q = next(q for q in QUESTIONS if any(c.name == name for c in q.concepts))
+        findings = self.run_case("A generator expression is a Python expression.", q).findings
+        self.assertEqual(next(f for f in findings if f.concept == name).state, "uncertain")
