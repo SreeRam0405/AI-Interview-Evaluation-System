@@ -46,5 +46,7 @@ class SessionSummaryOut(BaseModel):
     difficulty: str
     num_questions: int
     answered_count: int
+    evaluation_status: str
+    practice_score: float | None
     status: str
     started_at: datetime

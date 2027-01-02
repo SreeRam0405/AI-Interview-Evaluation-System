@@ -17,6 +17,16 @@ class InterviewSession(Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     category: Mapped["Category"] = relationship()
+    evaluation: Mapped["EvaluationJob | None"] = relationship(viewonly=True)
+
+    @property
+    def evaluation_status(self):
+        return self.evaluation.status if self.evaluation else "not_requested"
+
+    @property
+    def practice_score(self):
+        return self.evaluation.score if self.evaluation_status == "ready" else None
+
     answers: Mapped[list["Answer"]] = relationship(
         back_populates="session",
         cascade="all, delete-orphan",
@@ -29,4 +39,4 @@ class InterviewSession(Base):
 
     @property
     def answered_count(self) -> int:
-        return sum(1 for a in self.answers if a.answer_text)    
+        return sum(1 for a in self.answers if a.answer_text)

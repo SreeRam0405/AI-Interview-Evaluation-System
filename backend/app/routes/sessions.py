@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select, func
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload, selectinload
+from ..evaluation.jobs import enqueue, wake
+from ..models import EvaluationJob
+from ..schemas.evaluation import AnswerReport, SessionReport
 from ..database import get_db
 from ..deps import get_current_user
 from ..models import Answer, Category, InterviewSession, Question, User
@@ -15,8 +18,8 @@ from ..schemas.session import (
 router = APIRouter(prefix="/api/sessions", tags=["sessions"])
 
 
-def get_own_session(db: Session, session_id: int, user: User) -> InterviewSession:
-    session = db.get(InterviewSession, session_id)
+def get_own_session(db: Session, session_id: int, user: User, *, lock=False) -> InterviewSession:
+    session = db.get(InterviewSession, session_id, with_for_update=lock)
     if session is None or session.user_id != user.id:
         raise HTTPException(status_code=404, detail="Session not found")
     return session
@@ -65,6 +68,8 @@ def list_sessions(
 ):
     stmt = (
         select(InterviewSession)
+        .options(joinedload(InterviewSession.evaluation), joinedload(InterviewSession.category),
+                 selectinload(InterviewSession.answers))
         .where(InterviewSession.user_id == user.id)
         .order_by(InterviewSession.started_at.desc())
         .limit(20)
@@ -89,7 +94,7 @@ def submit_answer(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    session = get_own_session(db, session_id, user)
+    session = get_own_session(db, session_id, user, lock=True)
     if session.status != "in_progress":
         raise HTTPException(status_code=400, detail="This interview is already completed")
 
@@ -97,6 +102,8 @@ def submit_answer(
     if answer is None or answer.session_id != session.id:
         raise HTTPException(status_code=404, detail="Answer not found")
 
+    if not data.answer_text.strip():
+        raise HTTPException(status_code=422, detail="Enter an answer or skip this question")
     answer.answer_text = data.answer_text.strip()
     answer.input_mode = data.input_mode
     answer.time_taken_seconds = data.time_taken_seconds
@@ -112,10 +119,43 @@ def complete_session(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ):
-    session = get_own_session(db, session_id, user)
+    session = get_own_session(db, session_id, user, lock=True)
     if session.status == "in_progress":
         session.status = "completed"
         session.completed_at = func.now()
+        enqueue(db, session)
         db.commit()
+        wake.set()
         db.refresh(session)
     return session
+
+
+def report(job, session_id):
+    if job is None:
+        return SessionReport(session_id=session_id, status="not_requested")
+    if job.status != "ready":
+        return SessionReport(session_id=session_id, status=job.status)
+    return SessionReport(session_id=session_id, status=job.status, score=job.score, answers=[
+        AnswerReport(answer_id=row.answer_id, status=row.evidence["status"], score=row.score,
+                     similarity=row.evidence["reference_similarity"], feedback=row.feedback)
+        for row in job.results
+    ])
+
+
+@router.get("/{session_id}/evaluation", response_model=SessionReport)
+def get_evaluation(session_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    session = get_own_session(db, session_id, user)
+    if session.status != "completed":
+        raise HTTPException(409, "Finish the interview to review results")
+    return report(db.get(EvaluationJob, session_id), session_id)
+
+
+@router.post("/{session_id}/evaluation", response_model=SessionReport)
+def request_evaluation(session_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    session = get_own_session(db, session_id, user, lock=True)
+    if session.status != "completed":
+        raise HTTPException(409, "Finish the interview before requesting evaluation")
+    job = enqueue(db, session)
+    db.commit()
+    wake.set()
+    return report(job, session_id)
