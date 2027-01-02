@@ -97,7 +97,7 @@ export default function AuthPage({ register }) {
             <br />
             <em>interview rhythm.</em>
           </p>
-          <span>Practice at your pace. Review every answer.</span>
+          <span>Practice at your own pace. Review every answer.</span>
         </div>
       </div>
       <div className="auth-side">

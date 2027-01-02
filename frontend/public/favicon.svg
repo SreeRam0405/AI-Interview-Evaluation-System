@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#c6f85b"/><path d="M8 20v4m6-10v14m6-20v24m6-20v14m6-10v4" stroke="#142011" stroke-width="3.5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>AI Interview Evaluator</title>
+  <!-- The interviewee's shoulder turns into a check inside a speech bubble. -->
+  <path fill="#c6f85b" stroke="#678835" stroke-width=".8"
+    d="M21 2h7c12 0 19 8 19 19S39 40 28 40h-7L9 46c-1.5.8-3-.1-2.7-2L8 35C3.5 31.6 1 27 1 21 1 10 9 2 21 2Z"/>
+  <g fill="#102014">
+    <circle cx="16" cy="14" r="5"/>
+    <path d="M7 30c0-5.3 4-9 9-9 4.2 0 6.8 2.2 8.6 4.4L34 10h8L28.4 32a4 4 0 0 1-6.3.5L19 29c-1.6-1.9-4.8-1.4-5.5 1Z"/>
+  </g>
+</svg>

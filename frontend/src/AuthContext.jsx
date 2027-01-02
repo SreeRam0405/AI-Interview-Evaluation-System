@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import { AuthContext } from "./auth-context";
+import { clearDrafts } from "./drafts";
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
@@ -16,8 +17,13 @@ export function AuthProvider({ children }) {
       try {
         const profile = await api("/api/auth/me", { token });
         if (active) setUser(profile);
-      } catch {
-        if (active) logout();
+      } catch (error) {
+        if (active && (error.status === 401 || error.status === 403)) logout();
+        else if (active) {
+          // A temporary outage must not erase the tab's interview drafts.
+          localStorage.removeItem("token");
+          setToken(null);
+        }
       }
     });
     return () => {
@@ -44,6 +50,7 @@ export function AuthProvider({ children }) {
   }
 
   function logout() {
+    clearDrafts();
     localStorage.removeItem("token");
     setToken(null);
     setUser(null);

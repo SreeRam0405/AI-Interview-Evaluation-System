@@ -4,14 +4,59 @@
   overflow: visible;
 }
 .ribbon {
-  animation: orbit 4.8s ease-out both;
+  animation: orbit 44s linear infinite;
 }
 .signal-wave path {
-  animation: level 2.4s ease-in-out 2;
+  animation: level 2.4s ease-in-out infinite;
+}
+.motion-control {
+  position: absolute;
+  z-index: 1;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #acc9a780;
+  color: #e2f5cf;
+  background: #102016;
+}
+.motion-control:hover {
+  color: var(--app-primary);
+  border-color: currentColor;
+}
+.auth-art .motion-control {
+  bottom: auto;
+  top: 18px;
+  right: 18px;
+}
+.prompt .motion-control {
+  right: auto;
+  left: 10px;
+  bottom: 10px;
+}
+.motion-control[data-paused="true"] + .signal :is(.ribbon, .signal-wave path) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-control {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .prompt .motion-control {
+    inset: 12px 12px auto auto;
+  }
+  .banner .motion-control {
+    right: 10px;
+    bottom: 28px;
+  }
 }
 @keyframes orbit {
-  from {
-    transform: rotate(-38deg);
+  to {
+    transform: rotate(360deg);
   }
 }
 @keyframes level {

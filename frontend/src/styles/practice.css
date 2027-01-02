@@ -164,6 +164,26 @@
 .answer-actions {
   justify-content: flex-end;
 }
+.draft-status {
+  color: var(--app-primary-text);
+  font-weight: 550;
+}
+.previous-answers {
+  border-top: 1px solid var(--app-border);
+  font-size: 0.9rem;
+  margin-top: 24px;
+}
+.previous-answers summary {
+  padding: 16px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.previous-answers article {
+  padding: 16px;
+  background: var(--app-surface);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
 .shortcut {
   margin-right: auto;
 }
@@ -219,6 +239,11 @@ kbd {
   }
 }
 @media (max-width: 680px) {
+  .draft-status {
+    order: 1;
+    width: 100%;
+    min-height: 1.5em;
+  }
   .room {
     padding-top: 14px;
   }

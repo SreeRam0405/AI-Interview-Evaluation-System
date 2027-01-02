@@ -18,18 +18,29 @@ Open [the dashboard](http://localhost:5173/dashboard). Signed-out visitors go to
 
 ```powershell
 npm.cmd run lint
-node --test tests/interview.test.js
+node --test
 npm.cmd run build
 ```
 
-## Phase 4.1I results
+## UI review checklist
+
+- [x] Match the logo on the login page and navigation to the favicon. Check desktop and narrow mobile layouts.
+- [x] Verify “Practice at your own pace” on the authentication screens and dashboard.
+- [x] Check that both the ribbon and waveform continue moving after the entrance on login, registration, dashboard and interview. Pause and resume, reload and check reduced motion.
+- [x] Reproduce the original loss of typed text on refresh. Verify that the fix restores the exact answer, question and elapsed time without submitting.
+- [x] Refresh after an earlier skip. Verify the current position with an empty editor, multiline text, trailing spaces and a 5,000-character draft.
+- [x] Open Submitted answers and check saved responses after refresh. Cancel a skip, then confirm a skip and verify discarded text stays cleared.
+- [x] Leave with text and resume in the same tab. Check that drafts stay separate across interviews and clear on logout and completion.
+- [x] Check account isolation, invalid drafts, unavailable tab storage, saved-answer precedence and paused time in unit tests.
+
+## Results
 
 Local headless Chrome used the project's FastAPI routes with a separate SQLAlchemy session dependency. The test database connection enclosed registrations and session writes in an outer MySQL transaction with savepoints, rolled back after testing. Browser tools and screenshots live outside the repository.
 
 | Check | Result |
 | --- | --- |
 | ESLint and production build | Passed after every phase |
-| Node regression suite | 5 passed, covering recorded duration bounds, missing values, skips, theme choices and conditional classes |
+| Node regression suite | 11 passed, including six draft recovery and storage tests |
 | Responsive rendering | 98 checks passed across login, registration, dashboard, history, setup, interview and summary in light and dark at 320, 375, 390, 768, 1024, 1440 and 1920 CSS pixels |
 | Reduced motion | No active animations or horizontal document overflow across the 98 cases |
 | axe-core | No violations in 28 scans across all seven pages at 390 and 1440 in both themes |
@@ -40,9 +51,9 @@ Local headless Chrome used the project's FastAPI routes with a separate SQLAlche
 | Interview lifecycle | Subject and difficulty changes, question availability cap, creation, timer advance and reset, submit, skip, exit, resume, completion, summary, practice again and completed-session redirect passed |
 | Recovery | Resuming a gap skipped saved answers. A simulated failure after the final save allowed completion retry without another answer PUT |
 | Console | No errors during the normal matrix. The deliberate invalid login, blocked script and injected HTTP failures produced expected browser diagnostics |
-| Production preview | Showcase excluded, protected redirect and theme persistence passed. Login animations had finished after 5.2 seconds |
+| Production preview | Showcase excluded, protected redirect and theme persistence passed. Ribbon and waveform remained active after 5.2 seconds |
 
-The production build reported 96.67 kB of gzipped JavaScript and 9.78 kB of gzipped CSS, excluding fonts. The baseline was 89.57 kB and 6.39 kB respectively. These are bundle sizes. Runtime RAM, battery use, frame rate and real-device load times were not benchmarked.
+The production build reported 97.70 kB of gzipped JavaScript and 10.01 kB of gzipped CSS, excluding fonts. The baseline was 89.57 kB and 6.39 kB respectively. These are bundle sizes. Runtime RAM, battery use, frame rate and real-device load times were not benchmarked.
 
 ## Regression checklist
 
@@ -58,6 +69,7 @@ Use a test database or disposable account for browser checks. Normal application
 ## Boundaries
 
 - History and totals use the latest 20 sessions returned by the API. Filters operate on that set.
-- Only submitted answers are stored. Leaving discards drafts. Skips remain unanswered until completion. Recorded time is capped at 3,600 seconds per answer by the API.
+- Submitted answers are stored by the API. Drafts use session storage in the current browser tab. They are temporary and do not sync between devices. The Exit button pauses elapsed time for a saved draft. A reload keeps the question timer running. Signing out clears drafts in that tab.
+- Skips remain unanswered until completion. Recorded time is capped at 3,600 seconds per answer by the API.
 - The animated artwork is decorative. Voice input, audio playback and AI scoring are unavailable.
 - Automated scans do not establish full accessibility conformance. Physical devices, screen readers, Firefox and Safari were not tested.

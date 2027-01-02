@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Timer } from "lucide-react";
 import { api } from "../api";
 import { useAuth } from "../auth-context";
+import { draftKey, readDraft, saveDraft } from "../drafts";
 import { formatTime, MAX_ANSWER_SECONDS, recordedSeconds } from "../utils";
 import {
   Badge,
@@ -18,7 +19,9 @@ import Signal from "../components/Signal";
 import "../styles/practice.css";
 
 function QuestionTimer({ started }) {
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(() =>
+    recordedSeconds(started, Date.now()),
+  );
   useEffect(() => {
     const tick = setInterval(
       () => setSeconds(recordedSeconds(started, Date.now())),
@@ -35,10 +38,18 @@ function QuestionTimer({ started }) {
   );
 }
 
-// The answer editor owns input mode and draft. A future voice editor can
+// The answer editor owns input mode. A future voice editor can
 // supply a transcript through the same onSubmit interface.
-function TextAnswer({ last, busy, onSubmit }) {
-  const [text, setText] = useState("");
+function TextAnswer({
+  last,
+  busy,
+  onSubmit,
+  text,
+  onEdit,
+  onSkip,
+  saved,
+  restored,
+}) {
   const trimmed = text.trim();
   const words = trimmed ? trimmed.split(/\s+/).length : 0;
   function submit() {
@@ -52,7 +63,7 @@ function TextAnswer({ last, busy, onSubmit }) {
         rows={6}
         value={text}
         readOnly={!!busy}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => onEdit(e.target.value)}
         maxLength={5000}
         placeholder="Explain your reasoning and include an example if you can."
         onKeyDown={(e) => {
@@ -70,6 +81,14 @@ function TextAnswer({ last, busy, onSubmit }) {
         <span>
           {words} {words === 1 ? "word" : "words"}
         </span>
+        <span role="status" className="draft-status">
+          {text &&
+            (saved
+              ? restored
+                ? "Draft restored"
+                : "Draft saved in this tab"
+              : "Draft unavailable on refresh")}
+        </span>
         <span>{text.length} / 5000 characters</span>
       </div>
       <div className="answer-actions">
@@ -80,7 +99,7 @@ function TextAnswer({ last, busy, onSubmit }) {
           variant="outline"
           disabled={!!busy}
           loading={busy === "skip"}
-          onClick={() => onSubmit(null)}
+          onClick={onSkip}
         >
           {last ? "Skip & finish" : "Skip"}
         </Button>
@@ -103,18 +122,62 @@ function TextAnswer({ last, busy, onSubmit }) {
 
 function Workspace({ session }) {
   const navigate = useNavigate();
-  const { token } = useAuth();
-  // The API leaves skips blank. Only visit unanswered positions on resume.
+  const { token, user } = useAuth();
+  const key = draftKey(user.id, session.id);
+  // A draft can be later than a skipped question. Never reopen a submitted answer.
   const pending = session.answers.filter((a) => !a.answer_text);
-  const [step, setStep] = useState(0);
-  const [started, setStarted] = useState(Date.now);
+  const [initial] = useState(() => readDraft(key, pending, Date.now()));
+  const [step, setStep] = useState(() =>
+    Math.max(
+      0,
+      pending.findIndex((a) => a.id === initial?.answerId),
+    ),
+  );
+  const [started, setStarted] = useState(() => initial?.started ?? Date.now());
+  const [draft, setDraft] = useState({
+    text: initial?.text ?? "",
+    saved: true,
+    restored: !!initial?.text,
+  });
+  const [submitted, setSubmitted] = useState(() =>
+    session.answers.filter((a) => a.answer_text),
+  );
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [exit, setExit] = useState(false);
+  const [dialog, setDialog] = useState(null);
   const heading = useRef(null);
   const current = pending[step];
   const last = step === pending.length - 1;
   const path = "/api/sessions/" + session.id;
+  useEffect(() => {
+    // Persist position even when the user refreshes before typing.
+    if (current)
+      saveDraft(key, {
+        answerId: current.id,
+        started,
+        text: initial?.answerId === current.id ? initial.text : "",
+      });
+    else saveDraft(key, null);
+  }, [key, current, initial, started]);
+
+  function edit(text) {
+    const saved = saveDraft(key, { answerId: current.id, started, text });
+    setDraft({ text, saved, restored: false });
+  }
+
+  function leave() {
+    if (current && draft.text && draft.saved) {
+      saveDraft(key, {
+        answerId: current.id,
+        started,
+        text: draft.text,
+        pausedAt: Date.now(),
+      });
+    } else {
+      saveDraft(key, null);
+    }
+    navigate("/dashboard", { replace: true });
+  }
   useEffect(() => {
     document.title = "Practice · AI Interview Evaluator";
     heading.current?.focus({ preventScroll: true });
@@ -122,17 +185,18 @@ function Workspace({ session }) {
   }, [step]);
   useEffect(() => {
     function key(e) {
-      if (e.key === "Escape" && !busy && !exit) setExit(true);
+      if (e.key === "Escape" && !busy && !dialog) setDialog("exit");
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [busy, exit]);
+  }, [busy, dialog]);
 
   async function finish() {
     setBusy("finish");
     setError("");
     try {
       await api(path + "/complete", { method: "POST", token });
+      saveDraft(key, null);
       navigate("/sessions/" + session.id, { replace: true });
     } catch (e) {
       setError(e.message);
@@ -146,7 +210,7 @@ function Workspace({ session }) {
     setError("");
     try {
       if (answer) {
-        await api(path + "/answers/" + current.id, {
+        const result = await api(path + "/answers/" + current.id, {
           method: "PUT",
           token,
           body: {
@@ -154,7 +218,12 @@ function Workspace({ session }) {
             time_taken_seconds: recordedSeconds(started, Date.now()),
           },
         });
+        setSubmitted((items) =>
+          [...items, result].sort((a, b) => a.position - b.position),
+        );
       }
+      saveDraft(key, null);
+      setDraft({ text: "", saved: true, restored: false });
       setStep(step + 1);
       if (last) await finish();
       else {
@@ -173,7 +242,7 @@ function Workspace({ session }) {
         <Button
           size="sm"
           variant="ghost"
-          onClick={() => setExit(true)}
+          onClick={() => setDialog("exit")}
           disabled={!!busy}
         >
           <ArrowLeft size={16} />
@@ -202,7 +271,16 @@ function Workspace({ session }) {
               {current.question.text}
             </h1>
           </div>
-          <TextAnswer busy={busy} last={last} onSubmit={advance} />
+          <TextAnswer
+            busy={busy}
+            last={last}
+            onSubmit={advance}
+            {...draft}
+            onEdit={edit}
+            onSkip={() =>
+              draft.text.trim() ? setDialog("skip") : advance(null)
+            }
+          />
         </section>
       ) : (
         <section className="grid gap-5 justify-items-start py-12">
@@ -216,22 +294,62 @@ function Workspace({ session }) {
         </section>
       )}
       {error && <Alert>{error}</Alert>}
+      {!!submitted.length && (
+        <details className="previous-answers">
+          <summary>Submitted answers ({submitted.length})</summary>
+          {submitted.map((item) => (
+            <article key={item.id}>
+              <h2 className="font-semibold">
+                {item.position}. {item.question.text}
+              </h2>
+              <p className="whitespace-pre-wrap text-app-subtext mt-2">
+                {item.answer_text}
+              </p>
+            </article>
+          ))}
+        </details>
+      )}
       <Modal
-        title="Leave this interview?"
-        open={exit}
-        onClose={() => setExit(false)}
+        title="Discard this draft?"
+        open={dialog === "skip"}
+        onClose={() => setDialog(null)}
       >
         <p className="text-app-subtext">
-          Submitted answers are saved. Your current draft will be lost. You can
-          resume from the first unanswered question.
+          Skipping will discard what you typed for this question.
+        </p>
+        <div className="flex flex-wrap justify-end gap-3">
+          <Button variant="outline" onClick={() => setDialog(null)}>
+            Keep editing
+          </Button>
+          <Button
+            variant="danger"
+            onClick={() => {
+              setDialog(null);
+              advance(null);
+            }}
+          >
+            Discard and skip
+          </Button>
+        </div>
+      </Modal>
+      <Modal
+        title="Leave this interview?"
+        open={dialog === "exit"}
+        onClose={() => setDialog(null)}
+      >
+        <p className="text-app-subtext">
+          Submitted answers are saved.{" "}
+          {draft.text
+            ? draft.saved
+              ? "Resume in this tab to keep your draft. Closing the tab or logging out clears it."
+              : "Your browser could not save this draft. Leaving will discard it."
+            : "You can resume from the first unanswered question."}
         </p>
         <div className="flex flex-wrap gap-3 justify-end">
-          <Button variant="outline" onClick={() => setExit(false)}>
+          <Button variant="outline" onClick={() => setDialog(null)}>
             Keep practicing
           </Button>
-          <Button onClick={() => navigate("/dashboard", { replace: true })}>
-            Leave interview
-          </Button>
+          <Button onClick={leave}>Leave interview</Button>
         </div>
       </Modal>
     </main>
